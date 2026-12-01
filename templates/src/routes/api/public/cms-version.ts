@@ -23,7 +23,7 @@ export const Route = createFileRoute('/api/public/cms-version')({
         try {
           const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
           const hash = await hashToken(p.data.token);
-          const { data: row } = await supabaseAdmin.from('cms_client_sites').select('token_hash').eq('host', p.data.host).maybeSingle();
+          const { data: row } = await supabaseAdmin.from('cms_client_sites').select('token_hash, version').eq('host', p.data.host).maybeSingle();
           if (!tokenAccepted(row, hash)) return new Response('Forbidden', { status: 403, headers });
           await supabaseAdmin.from('cms_client_sites').upsert(
             { host: p.data.host, version: p.data.version, site_name: p.data.name ?? null, stats: p.data.stats, token_hash: hash, last_seen: new Date().toISOString() },

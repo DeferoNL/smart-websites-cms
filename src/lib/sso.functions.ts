@@ -4,6 +4,7 @@ import { CMS_CONFIG } from '../cms/config.ts';
 import { deferoSuperadmin } from '../cms/setup-policy.ts';
 import { recentStrongSignIn, signTicket, verifyTicket, SSO_TICKET_TTL_S } from '../cms/sso.ts';
 import { normDomain } from '../cms/site-address.ts';
+import { MANUAL_SITE_VERSION } from '../cms/site-report.ts';
 
 async function requestHost() {
   const { getRequest } = await import('@tanstack/react-start/server');
@@ -86,4 +87,26 @@ export const redeemSiteTicket = createServerFn({ method: 'POST' })
     const { data: link, error } = await supabaseAdmin.auth.admin.generateLink({ type: 'magiclink', email });
     if (error || !link.properties?.hashed_token) throw new Error('Inloggen mislukt.');
     return { tokenHash: link.properties.hashed_token };
+  });
+
+/** Master: a Defero administrator adds a client site by hand, so it can be opened before it has reported. */
+export const addClientSite = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: { host: string; name?: string }) => {
+    const host = normDomain(String(d.host ?? ''));
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) || host.length > 253) throw new Error('Vul een geldig domein in, bijvoorbeeld voorbeeld.nl.');
+    return { host, name: String(d.name ?? '').trim().slice(0, 120) || null };
+  })
+  .handler(async ({ data, context }) => {
+    await assertMaster();
+    if (!deferoSuperadmin(await emailOf(context))) throw new Error('Alleen Defero-beheerders kunnen websites toevoegen.');
+    const { data: admin } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
+    if (!admin) throw new Error('Alleen Administrator kan websites toevoegen.');
+    if ((CMS_CONFIG.masterHosts as readonly string[]).includes(data.host)) throw new Error('De Master zelf hoort niet in dit overzicht.');
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const { data: existing } = await supabaseAdmin.from('cms_client_sites').select('host').eq('host', data.host).maybeSingle();
+    if (existing) return { added: false };
+    const { error } = await supabaseAdmin.from('cms_client_sites').insert({ host: data.host, site_name: data.name, version: MANUAL_SITE_VERSION, token_hash: null });
+    if (error) throw new Error('Toevoegen mislukt.');
+    return { added: true };
   });

@@ -63,4 +63,9 @@ describe('imported header slider', () => {
     expect(JSON.parse(copiedCarousel.attribs['data-gallery-settings'] ?? '{}')).toEqual(gallery);
     expect(markupPhotos(copiedCarousel)).toHaveLength(2);
   });
+  it('recognises carousels whose slides sit in nested wrappers', () => {
+    const nested = htmlToDOM('<div class="carousel" data-carousel_autoplay=""><div class="viewport-4"><div class="items"><article class="active"><div class="media-4"><img src="/a.webp" alt=""></div></article><article><div class="media-4"><img src="/b.webp" alt=""></div></article></div></div></div>')[0] as Element;
+    expect(isCmsSlider(nested)).toBe(true);
+    expect(markupPhotos(nested).map(p => p.src)).toEqual(['/a.webp', '/b.webp']);
+  });
 });

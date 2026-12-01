@@ -1,5 +1,5 @@
 {
-  "version": "3.3.0",
+  "version": "3.3.1",
   "execution": "manual-reviewed-only",
   "migrations": [
     {
@@ -93,6 +93,10 @@
     {
       "file": "migrations/0022_editable_standard_roles.sql",
       "sha256": "8052731e2ff148375951d054768810aaafb946ae641029918e5b5a6d990167db"
+    },
+    {
+      "file": "migrations/0023_bind_role_checks_to_caller.sql",
+      "sha256": "0796a6b1a49a03fd19cbe36c74115c286c544706abc1d302a20ebc95a9e48e5b"
     }
   ]
 }

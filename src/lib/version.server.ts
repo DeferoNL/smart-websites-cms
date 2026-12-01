@@ -3,7 +3,7 @@ import { CMS_VERSION } from '../cms/version.ts';
 import { normDomain } from '../cms/site-address.ts';
 
 /** Reports this site's host, version and numeric stats to the master (per-site token). Returns the master's response or null. */
-export async function reportToMaster(): Promise<Response | null> {
+export async function reportToMaster(opts: { onlyIfUnregistered?: boolean } = {}): Promise<Response | null> {
   try {
     const endpoint = `${CMS_CONFIG.masterUrl}/api/public/cms-version`;
     const { getRequest } = await import('@tanstack/react-start/server');
@@ -15,6 +15,8 @@ export async function reportToMaster(): Promise<Response | null> {
     const host = normDomain(s?.site_domain ?? '') || requestHost;
     if (!host || new URL(CMS_CONFIG.masterUrl).host === host || (CMS_CONFIG.masterHosts as readonly string[]).includes(host)) return null;
     let { data: t } = await supabaseAdmin.from('cms_site_token').select('token').eq('id', 1).maybeSingle();
+    // Unauthenticated callers may only trigger the one-time first registration.
+    if (t && opts.onlyIfUnregistered) return null;
     if (!t) {
       const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
       await supabaseAdmin.from('cms_site_token').insert({ id: 1, token });

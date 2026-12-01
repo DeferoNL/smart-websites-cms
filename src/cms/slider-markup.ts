@@ -1,8 +1,13 @@
 import type { Element } from 'html-react-parser';
 import type { GalleryPhoto } from './gallery.ts';
 
-export function sliderArticles(el: Element): Element[] {
-  return el.children.filter((n): n is Element => n.type === 'tag' && 'name' in n && n.name === 'article');
+const tags = (el: Element) => el.children.filter((n): n is Element => n.type === 'tag' && 'name' in n);
+/** Slide articles directly inside the carousel, or inside nested wrappers such as `.viewport > .items`. */
+export function sliderArticles(el: Element, depth = 0): Element[] {
+  const articles = tags(el).filter(n => n.name === 'article');
+  if (articles.length || depth >= 3) return articles;
+  const wrappers = tags(el).filter(n => n.name === 'div');
+  return wrappers.length === 1 ? sliderArticles(wrappers[0]!, depth + 1) : [];
 }
 export function sliderImages(el: Element): Element[] {
   return el.children.flatMap(n => n.type === 'tag' && 'name' in n ? n.name === 'img' ? [n as Element] : sliderImages(n as Element) : []);

@@ -2,9 +2,13 @@
 // security: true marks a release that every client site must install promptly (daily alert from the master).
 export type ChangelogEntry = { version: string; date: string; changes: string[]; security?: boolean };
 
-export const CMS_VERSION = '3.3.0';
+export const CMS_VERSION = '3.3.1';
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.3.1', date: '2026-12-01',
+    changes: ['Fotosliders waarvan de slides in een tussenlaag staan (zoals bovenaan Producten bij Mo Des) zijn nu bewerkbaar: foto\'s vervangen, toevoegen, verwijderen en volgorde wijzigen.'],
+  },
   {
     version: '3.3.0', date: '2026-12-01', security: true,
     changes: ['Beveiligingsinstellingen op alle pagina\'s: altijd HTTPS, geen insluiten door andere websites, beheer stuurt geen verwijzergegevens door.', 'Het beheeradres staat niet meer in het robots-bestand en wordt nooit geïndexeerd.', 'Uitnodigingslinks verwijzen altijd naar de eigen website; versiecontrole slaat niets meer op en websiterapportages vereisen de eigen sleutel.', 'Updates-venster op de Master toont of de Master gepubliceerd is in plaats van een update-opdracht.'],

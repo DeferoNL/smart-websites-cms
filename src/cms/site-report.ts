@@ -28,8 +28,12 @@ export async function hashToken(token: string): Promise<string> {
 
 /** First report stores the hash; later reports must match it. */
 /** A new host pins its first token; an existing row (pinned or not) only accepts its own token. */
-export function tokenAccepted(row: { token_hash: string | null } | null | undefined, incoming: string): boolean {
-  return !row || (row.token_hash != null && row.token_hash === incoming);
+/** Version marker for a site the master admin added by hand; its first report pins the token. */
+export const MANUAL_SITE_VERSION = '0.0.0';
+export function tokenAccepted(row: { token_hash: string | null; version?: string } | null | undefined, incoming: string): boolean {
+  if (!row) return true;
+  if (row.token_hash == null) return row.version === MANUAL_SITE_VERSION;
+  return row.token_hash === incoming;
 }
 
 export type SiteStatus = 'ok' | 'update' | 'security' | 'silent';

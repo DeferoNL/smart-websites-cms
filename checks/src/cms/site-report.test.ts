@@ -14,6 +14,11 @@ describe('site report', () => {
     expect(tokenAccepted({ token_hash: 'a' }, 'b')).toBe(false);
     expect(tokenAccepted({ token_hash: null }, 'a')).toBe(false);
   });
+  it('lets a manually added site pin its first token once', () => {
+    expect(tokenAccepted({ token_hash: null, version: '0.0.0' }, 'a')).toBe(true);
+    expect(tokenAccepted({ token_hash: null, version: '3.1.0' }, 'a')).toBe(false);
+    expect(tokenAccepted({ token_hash: 'a', version: '0.0.0' }, 'b')).toBe(false);
+  });
   it('rejects reports with text in stats', () => {
     const r = reportSchema.safeParse({ host: 'x.nl', version: '3.0.0', token: 'x'.repeat(40), stats: { users: 'jan@x.nl' } });
     expect(r.success).toBe(false);

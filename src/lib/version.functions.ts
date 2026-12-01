@@ -26,11 +26,12 @@ let lastAnnounce: number | null = null;
  * Called when /smart-websites opens (also signed out): registers this site in the master's
  * overview so Defero can open it via "Bewerken" without a local admin. Best-effort, hourly per
  * server instance; returns nothing private.
+ * Only performs the first registration; later reports come from the staff Updates check.
  */
 export const announceToMaster = createServerFn({ method: 'POST' }).handler(async () => {
   const now = Date.now();
   if (!announceDue(lastAnnounce, now)) return { ok: true };
   lastAnnounce = now;
-  const res = await reportToMaster();
+  const res = await reportToMaster({ onlyIfUnregistered: true });
   return { ok: Boolean(res) };
 });

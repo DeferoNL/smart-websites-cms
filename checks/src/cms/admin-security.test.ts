@@ -75,18 +75,21 @@ describe('administrator server guards', () => {
       delete: () => ({ eq: deleteEq }), insert,
     }));
     mocks.invite.mockResolvedValue({ data: { user: { id: 'new-user' } }, error: null });
-    await expect(run(inviteUser, { data: { email: 'invited@example.nl', origin: 'https://oldskool.example.nl', ...assignment }, context })).resolves.toEqual({ ok: true });
-    expect(mocks.invite).toHaveBeenCalledWith('invited@example.nl', { redirectTo: 'https://oldskool.example.nl/reset-password' });
+    await expect(run(inviteUser, { data: { email: 'invited@example.nl', origin: 'https://client.example.nl', ...assignment }, context })).resolves.toEqual({ ok: true });
+    expect(mocks.invite).toHaveBeenCalledWith('invited@example.nl', { redirectTo: 'https://client.example.nl/reset-password' });
     expect(deleteEq).toHaveBeenCalledWith('user_id', 'new-user');
     expect(insert).toHaveBeenCalledExactlyOnceWith({ user_id: 'new-user', role: assignment.role, cms_role_id: assignment.cmsRoleId });
   });
   it('does not allow an editor to invite users even with delegated profile permissions', async () => {
     const editor = { userId: 'editor', supabase: { rpc: vi.fn().mockResolvedValue({ data: false, error: null }) } };
-    await expect(run(inviteUser, { data: { email: 'invited@example.nl', role: 'admin', origin: 'https://oldskool.example.nl', cmsRoleId: null }, context: editor })).rejects.toThrow(/Alleen Administrator/);
+    await expect(run(inviteUser, { data: { email: 'invited@example.nl', role: 'admin', origin: 'https://client.example.nl', cmsRoleId: null }, context: editor })).rejects.toThrow(/Alleen Administrator/);
     expect(mocks.invite).not.toHaveBeenCalled();
   });
   it('rejects invitations with a missing editor profile before sending email', async () => {
-    await expect(run(inviteUser, { data: { email: 'invited@example.nl', role: 'editor', origin: 'https://oldskool.example.nl', cmsRoleId: null }, context })).rejects.toThrow(/Kies een rol/);
+    await expect(run(inviteUser, { data: { email: 'invited@example.nl', role: 'editor', origin: 'https://client.example.nl', cmsRoleId: null }, context })).rejects.toThrow(/Kies een rol/);
+  });
+  it('rejects invitations that link to another website', async () => {
+    await expect(run(inviteUser, { data: { email: 'invited@example.nl', role: 'admin', origin: 'https://evil.example', cmsRoleId: null }, context })).rejects.toThrow(/Ongeldig adres/);
     expect(mocks.invite).not.toHaveBeenCalled();
   });
 });

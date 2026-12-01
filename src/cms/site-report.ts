@@ -27,8 +27,9 @@ export async function hashToken(token: string): Promise<string> {
 }
 
 /** First report stores the hash; later reports must match it. */
-export function tokenAccepted(stored: string | null | undefined, incoming: string): boolean {
-  return !stored || stored === incoming;
+/** A new host pins its first token; an existing row (pinned or not) only accepts its own token. */
+export function tokenAccepted(row: { token_hash: string | null } | null | undefined, incoming: string): boolean {
+  return !row || (row.token_hash != null && row.token_hash === incoming);
 }
 
 export type SiteStatus = 'ok' | 'update' | 'security' | 'silent';

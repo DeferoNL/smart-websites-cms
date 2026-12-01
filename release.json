@@ -1,5 +1,5 @@
 {
-  "version": "3.2.1",
+  "version": "3.3.0",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "checks/src/cms/admin-security.test.ts",
-      "sha256": "bdfcc50abde9640a567e058fbf7dffe4537c6707448ed9f412b1c1204b46c42e"
+      "sha256": "b490259815e8e2118a14d1420cb15f0b79d9be18db18b45ad7dc825ec1ab6038"
     },
     {
       "file": "checks/src/cms/admin-styles.test.ts",
@@ -104,7 +104,7 @@
     },
     {
       "file": "checks/src/cms/site-report.test.ts",
-      "sha256": "7485bd895b7dc32eb71a728608d5329367e24e2eeeb91a0fc2a84f88fad0c79a"
+      "sha256": "bc027da1d63ade78958eccbfd18a360904f7f7ac9ecee00de8d6e5471c63aaca"
     },
     {
       "file": "checks/src/cms/sso.test.ts",
@@ -232,11 +232,11 @@
     },
     {
       "file": "migrations/catalog.json",
-      "sha256": "a447d895d593fb338289da34f80b7dfca02b812e0875aa35a0db6ba0094dca19"
+      "sha256": "7a9518af91ce78c3df93ca9cdbb22bcad48b3f1b0ca724d58e7a5b967e06a109"
     },
     {
       "file": "package.json",
-      "sha256": "be534cb73200749c827f2ef2850e4b0292df5fa9ca12a6ba55cac65b7f93890c"
+      "sha256": "555b493daa1ffcb6e15e1dde771187e9fc9d5b276111b54055e1cef17c041f2c"
     },
     {
       "file": "README.md",
@@ -396,7 +396,7 @@
     },
     {
       "file": "src/cms/site-report.ts",
-      "sha256": "02abefa8474f9cc8560d5885cc10a24f78fe1264a87c0da7564034e33a9ed7da"
+      "sha256": "c8dbd4fb51dbfb4c69c0be8189ef7e82af5cbd3fab4f3c54ca4cdb7cefc63683"
     },
     {
       "file": "src/cms/slider-markup.ts",
@@ -443,12 +443,16 @@
       "sha256": "c0eb8508a536603c357268e76a28104939dae68077a015fa8391416dc238a3b6"
     },
     {
+      "file": "src/cms/update-status.ts",
+      "sha256": "de0791fd19d5944dc4c18f13aefd2a7e7dc658419d94da985214fe9546db97f7"
+    },
+    {
       "file": "src/cms/UpdatesDialog.tsx",
-      "sha256": "3fd1a80b5d9371beb6fb8fe6c0f7b79f9871f3a748bf0dedc3da3efd0b533356"
+      "sha256": "77e058c97a91d72d8f66706342baffb04770cfe864765f68f25197eb111156a8"
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "19d0ae1c3caeeb31b1af936b70dffbbecfecb4f85771b0a62b24715e9c32340a"
+      "sha256": "883e9de91d2534527f046517f93925aeab64e8dd9f01855c8acb91cfddead5fd"
     },
     {
       "file": "src/components/ui/button.tsx",
@@ -544,7 +548,7 @@
     },
     {
       "file": "src/lib/users.functions.ts",
-      "sha256": "5cf73b0389624b11dc8c3b02c7ee8cac56dcbbc8a32b8db032785f6c0e76e07f"
+      "sha256": "42aacd2da11620154600e175f007ce1769002a5f6468d17987780a0616e05c1d"
     },
     {
       "file": "src/lib/utils.ts",
@@ -564,7 +568,7 @@
     },
     {
       "file": "templates/src/routes/api/public/cms-version.ts",
-      "sha256": "f7f3325243c28b81416329b7a1e0f5ab39455c3c9748f0cef41aec59b18d2854"
+      "sha256": "30bba1a0368e4d431e04fecc1ca185cf9416f01cc6874cfc11fe99ad401ca39a"
     },
     {
       "file": "templates/src/routes/api/public/jobs/cms-security-check.ts",
@@ -584,7 +588,7 @@
     },
     {
       "file": "templates/src/routes/smart-websites.tsx",
-      "sha256": "84b8b0ea682b784a6aef64b16e913aadccc4ff1d2f407fbb7714b775d9e4df29"
+      "sha256": "d742daf7724f694b6032f5d4ce440669be09e823a46cc6d2276ad05ca2ac37e1"
     }
   ]
 }

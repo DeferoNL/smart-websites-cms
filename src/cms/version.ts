@@ -2,9 +2,13 @@
 // security: true marks a release that every client site must install promptly (daily alert from the master).
 export type ChangelogEntry = { version: string; date: string; changes: string[]; security?: boolean };
 
-export const CMS_VERSION = '3.2.1';
+export const CMS_VERSION = '3.3.0';
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.3.0', date: '2026-12-01', security: true,
+    changes: ['Beveiligingsinstellingen op alle pagina\'s: altijd HTTPS, geen insluiten door andere websites, beheer stuurt geen verwijzergegevens door.', 'Het beheeradres staat niet meer in het robots-bestand en wordt nooit geïndexeerd.', 'Uitnodigingslinks verwijzen altijd naar de eigen website; versiecontrole slaat niets meer op en websiterapportages vereisen de eigen sleutel.', 'Updates-venster op de Master toont of de Master gepubliceerd is in plaats van een update-opdracht.'],
+  },
   {
     version: '3.2.1', date: '2026-12-01',
     changes: ['Administrator kan per website de vakjes van Basic, Advanced en Webbouwer aan- of uitzetten; label Aangepast en knop Terug naar standaard.', 'Exclusieve rechten (gebruikers, DNS, Updates, knopkleuren, back-up terugzetten) blijven vast en worden in de database afgedwongen.'],

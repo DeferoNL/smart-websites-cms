@@ -306,7 +306,7 @@ function Login() {
       if (error) toast.error('Inloggen mislukt. Controleer je e-mail en wachtwoord.');
     } else {
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
-      if (error) toast.error(error.message); else toast.success('Als dit adres bekend is, ontvang je een e-mail met een link.');
+      if (error) console.warn('reset failed'); toast.success('Als dit adres bekend is, ontvang je een e-mail met een link.');
     }
     setBusy(false);
   };

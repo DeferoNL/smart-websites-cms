@@ -6,6 +6,7 @@ import { updatePrompt } from './update-prompt.ts';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog.tsx';
 import { Button } from '../components/ui/button.tsx';
 import { CMS_VERSION, CHANGELOG, compareVersions, latestSecurityVersion, type ChangelogEntry } from './version.ts';
+import { isMasterHost, updateStatus } from './update-status.ts';
 import { getMasterVersion } from '../lib/version.functions.ts';
 
 type State = { loading: true } | { loading: false; ok: true; version: string; changelog: ChangelogEntry[] } | { loading: false; ok: false; error: string };
@@ -20,19 +21,24 @@ export function UpdatesDialog({ onClose }: { onClose: () => void }) {
   useEffect(() => { void supabase.from('cms_client_sites').select('host, site_name, version, last_seen').order('host').then(({ data }) => setSites(data ?? [])); }, []);
   const secVersion = latestSecurityVersion(CHANGELOG);
   const copyPrompt = () => { void navigator.clipboard.writeText(updatePrompt()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }); };
-  const upToDate = !s.loading && s.ok && compareVersions(CMS_VERSION, s.version) >= 0;
+  const [master, setMaster] = useState(false);
+  useEffect(() => { setMaster(isMasterHost(window.location.host)); }, []);
+  const status = !s.loading && s.ok ? updateStatus(master, CMS_VERSION, s.version) : null;
   const log = !s.loading && s.ok ? s.changelog : CHANGELOG;
   return (
     <Dialog open onOpenChange={o => { if (!o) onClose(); }}>
       <DialogContent className="dark sw-admin max-h-[90vh] overflow-y-auto text-foreground">
         <DialogHeader><DialogTitle>Updates</DialogTitle></DialogHeader>
         <div className="grid grid-cols-2 gap-3 rounded-lg border border-border p-4 text-sm">
-          <div><p className="text-muted-foreground">Geïnstalleerde versie</p><p className="text-lg font-semibold">{CMS_VERSION}</p></div>
-          <div><p className="text-muted-foreground">Nieuwste versie</p><p className="text-lg font-semibold">{s.loading ? '…' : s.ok ? s.version : '–'}</p></div>
+          <div><p className="text-muted-foreground">{master ? 'Versie op deze pagina' : 'Geïnstalleerde versie'}</p><p className="text-lg font-semibold">{CMS_VERSION}</p></div>
+          <div><p className="text-muted-foreground">{master ? 'Gepubliceerde Master' : 'Nieuwste versie'}</p><p className="text-lg font-semibold">{s.loading ? '…' : s.ok ? s.version : '–'}</p></div>
           <div className="col-span-2 flex items-center justify-between gap-2">
             {s.loading ? <span className="text-muted-foreground">Controleren…</span>
               : !s.ok ? <span className="text-destructive">{s.error}</span>
-              : upToDate ? <span className="font-semibold text-success">Up-to-date</span>
+              : status === 'master-live' ? <span className="font-semibold text-success">Dit is de Master — versie {CMS_VERSION} is live.</span>
+              : status === 'master-unpublished' ? <span className="font-semibold text-unpublished">Dit is de Master — nog niet gepubliceerd. Publiceer de Master om versie {CMS_VERSION} live te zetten.</span>
+              : status === 'master-stale' ? <span className="font-semibold text-unpublished">Dit is de Master — vernieuw de pagina om versie {s.version} te zien.</span>
+              : status === 'up-to-date' ? <span className="font-semibold text-success">Up-to-date</span>
               : <span className="font-semibold text-unpublished">Update beschikbaar — vraag in dit project: “werk het CMS bij vanuit de master”.</span>}
             <Button variant="outline" size="sm" onClick={load} disabled={s.loading}><RefreshCw className="mr-1 h-4 w-4" />Opnieuw</Button>
           </div>

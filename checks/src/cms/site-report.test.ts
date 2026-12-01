@@ -10,8 +10,9 @@ describe('site report', () => {
   it('is silent after 7 days', () => expect(siteStatus('3.0.0', '2026-11-03T11:00:00Z', '3.0.0', null, now)).toBe('silent'));
   it('accepts first token, rejects a different one', () => {
     expect(tokenAccepted(null, 'a')).toBe(true);
-    expect(tokenAccepted('a', 'a')).toBe(true);
-    expect(tokenAccepted('a', 'b')).toBe(false);
+    expect(tokenAccepted({ token_hash: 'a' }, 'a')).toBe(true);
+    expect(tokenAccepted({ token_hash: 'a' }, 'b')).toBe(false);
+    expect(tokenAccepted({ token_hash: null }, 'a')).toBe(false);
   });
   it('rejects reports with text in stats', () => {
     const r = reportSchema.safeParse({ host: 'x.nl', version: '3.0.0', token: 'x'.repeat(40), stats: { users: 'jan@x.nl' } });

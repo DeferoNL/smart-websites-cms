@@ -47,6 +47,8 @@ export const inviteUser = createServerFn({ method: 'POST' })
   })
   .handler(async ({ data, context }) => {
     await assertUserManager(context);
+    const { getRequest } = await import('@tanstack/react-start/server');
+    if (new URL(data.origin).host !== new URL(getRequest().url).host) throw new Error('Ongeldig adres.');
     await validateProfile(context, data.role, data.cmsRoleId);
     if (reservedAdminEmail(data.email) && data.role !== 'admin') throw new Error('De vaste beheerder blijft Administrator.');
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');

@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { pageList, menuName, isOriginalPage } from '@/site/website';
 import { redirectMap } from '@defero/smart-websites-cms/src/lib/seo.functions.ts';
 import { counterpart } from '@defero/smart-websites-cms/src/cms/translate-map.ts';
-import { ADMIN_ROLE, PERMISSION_LABELS, BUILDER_PERMISSION_LABELS, defaultRolePermissions, roleAssignment, rolePermissionAllowed, type CmsRoleProfile } from '@defero/smart-websites-cms/src/cms/roles.ts';
+import { ADMIN_ROLE, PERMISSION_LABELS, BUILDER_PERMISSION_LABELS, defaultRolePermissions, standardRolePermissions, nextOverrides, roleAssignment, rolePermissionAllowed, type CmsRoleProfile } from '@defero/smart-websites-cms/src/cms/roles.ts';
 import { translatePublished } from '@defero/smart-websites-cms/src/lib/translate.functions.ts';
 import { SEO_AI_DAILY_LIMIT, TEXT_AI_DAILY_LIMIT } from '@defero/smart-websites-cms/src/cms/seo-ai.ts';
 import { generateSeo } from '@defero/smart-websites-cms/src/lib/seo-ai.functions.ts';
@@ -760,9 +760,17 @@ function RolesManager({ roles, onChange }: { roles: CmsRole[]; onChange: () => v
     if (error) toast.error(error.message); else { setName(''); onChange(); }
   };
   const toggle = async (r: CmsRole, key: string, v: boolean) => {
-    if (r.system_key) return;
+    if (r.system_key) {
+      const { error } = await supabase.from('cms_roles').update({ overrides: nextOverrides(r.system_key, r.overrides, key, v) }).eq('id', r.id);
+      if (error) toast.error(error.message); else onChange();
+      return;
+    }
     const { error } = await supabase.from('cms_roles').update({ perms: { ...DEFAULT_PERMS, ...r.perms, [key]: v } }).eq('id', r.id);
     if (error) toast.error(error.message); else onChange();
+  };
+  const reset = async (r: CmsRole) => {
+    const { error } = await supabase.from('cms_roles').update({ overrides: null }).eq('id', r.id);
+    if (error) toast.error(error.message); else { toast.success(`${r.name} staat weer op de standaardrechten.`); onChange(); }
   };
   const remove = async (r: CmsRole) => {
     if (r.system_key || !window.confirm(`Rol "${r.name}" verwijderen? Gebruikers met deze rol vallen terug op Basic.`)) return;
@@ -780,14 +788,17 @@ function RolesManager({ roles, onChange }: { roles: CmsRole[]; onChange: () => v
       <div className="grid gap-4 md:grid-cols-2">
         {profiles.map(r => {
           const admin = r.id === ADMIN_ROLE;
-          const rights = admin ? {} : r.system_key ? defaultRolePermissions(r.system_key) : { ...DEFAULT_PERMS, ...r.perms };
+          const rights = admin ? {} : r.system_key ? standardRolePermissions(r.system_key, r.overrides) : { ...DEFAULT_PERMS, ...r.perms };
           return <div key={r.id} className="rounded-lg border border-border bg-card p-4">
             <div className="mb-3 flex flex-wrap items-center gap-3"><span className="flex-1 font-medium">{r.name}</span>
-              {r.system_key ? <span className="cms-status">Standaardrol</span> : <Button variant="ghost" size="sm" onClick={() => void remove(r)}>Verwijderen</Button>}
+              {r.system_key ? <>
+                <span className="cms-status">{r.overrides && Object.keys(r.overrides).length ? 'Aangepast' : 'Standaardrol'}</span>
+                {!admin && r.overrides && Object.keys(r.overrides).length > 0 && <Button variant="ghost" size="sm" onClick={() => void reset(r)}>Terug naar standaard</Button>}
+              </> : <Button variant="ghost" size="sm" onClick={() => void remove(r)}>Verwijderen</Button>}
             </div>
             <div className="space-y-2">
               {PERMISSION_LABELS.map(([k, label]) => <label key={k} className="flex items-center gap-2 text-sm">
-                <Checkbox disabled={Boolean(r.system_key)} checked={admin || Boolean(rights[k])} onCheckedChange={v => void toggle(r, k, v === true)} />{label}
+                <Checkbox disabled={admin} checked={admin || Boolean(rights[k])} onCheckedChange={v => void toggle(r, k, v === true)} />{label}
               </label>)}
               {BUILDER_PERMISSION_LABELS.map(([key, label]) => <label key={key} className="flex items-center gap-2 text-sm"><Checkbox disabled checked={admin || Boolean(rights[key])} />{label}</label>)}
               {admin && <p className="border-t border-border pt-2 text-sm text-muted-foreground">Ook uitnodigingen, gebruikers en rollen, DNS en Updates.</p>}
@@ -807,7 +818,7 @@ function Users() {
   const [selectedRole, setSelectedRole] = useState('');
   const [busy, setBusy] = useState(false);
   const [roles, setRoles] = useState<CmsRole[]>([]);
-  const loadRoles = useCallback(() => void supabase.from('cms_roles').select('id, name, perms, system_key').order('created_at').then(({ data }) => setRoles((data ?? []) as CmsRole[])), []);
+  const loadRoles = useCallback(() => void supabase.from('cms_roles').select('id, name, perms, system_key, overrides').order('created_at').then(({ data }) => setRoles((data ?? []) as CmsRole[])), []);
   useEffect(() => { loadRoles(); }, [loadRoles]);
   const basicId = roles.find(r => r.system_key === 'basic')?.id ?? '';
   const options = [{ id: ADMIN_ROLE, name: 'Administrator' }, ...roles.slice().sort((a, b) => {

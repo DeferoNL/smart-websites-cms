@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "3.2.1",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -109,6 +109,10 @@
     {
       "file": "checks/src/cms/sso.test.ts",
       "sha256": "5f0b730f8964307af5fa94e050073962cbb08deced64e254b61e830a09b41bf7"
+    },
+    {
+      "file": "checks/src/cms/standard-role-overrides.test.ts",
+      "sha256": "d644b2eaa1da966e88258527aabb31f3c1a1333f80218cf8a4713054c1828abe"
     },
     {
       "file": "checks/src/cms/stats-loading.test.tsx",
@@ -223,12 +227,16 @@
       "sha256": "9c5e65f1b993b43fb23c9bff48b392a0128de864af55e6337a17ccaf606773c5"
     },
     {
+      "file": "migrations/0022_editable_standard_roles.sql",
+      "sha256": "8052731e2ff148375951d054768810aaafb946ae641029918e5b5a6d990167db"
+    },
+    {
       "file": "migrations/catalog.json",
-      "sha256": "4cce8f5e9a3461847ff304e255661e33603c08c4b81b89bfcffd0f6436aef7ed"
+      "sha256": "a447d895d593fb338289da34f80b7dfca02b812e0875aa35a0db6ba0094dca19"
     },
     {
       "file": "package.json",
-      "sha256": "18fb45045787143221c3eb4f2d38e24581f9a6fb72f490b6092a5278d4b874d2"
+      "sha256": "be534cb73200749c827f2ef2850e4b0292df5fa9ca12a6ba55cac65b7f93890c"
     },
     {
       "file": "README.md",
@@ -364,7 +372,7 @@
     },
     {
       "file": "src/cms/roles.ts",
-      "sha256": "08e4639016eb03ad711d4f82a02abfbb5f9d9e30cb362476312bf2f61096e200"
+      "sha256": "8c2d68077060f9256ceca8499498e7bc65be9e8e08767c4994b3f2cd274728a9"
     },
     {
       "file": "src/cms/seo-ai.ts",
@@ -440,7 +448,7 @@
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "c1f729b8ffee99536204efa099b4626d33931397fd4d03be933aef3c08a2a1b6"
+      "sha256": "19d0ae1c3caeeb31b1af936b70dffbbecfecb4f85771b0a62b24715e9c32340a"
     },
     {
       "file": "src/components/ui/button.tsx",
@@ -576,7 +584,7 @@
     },
     {
       "file": "templates/src/routes/smart-websites.tsx",
-      "sha256": "27a8181627e3ff8aa88071e8ec669bb6871c1ed8dbee1321724136234e83d084"
+      "sha256": "84b8b0ea682b784a6aef64b16e913aadccc4ff1d2f407fbb7714b775d9e4df29"
     }
   ]
 }

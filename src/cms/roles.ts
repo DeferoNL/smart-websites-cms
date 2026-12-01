@@ -17,7 +17,21 @@ export function defaultRolePermissions(key: string): Record<string, boolean> {
 export function rolePermissionAllowed(admin: boolean, perms: Record<string, boolean>, key: string) {
   return admin || (!ADMIN_ONLY_PERMISSIONS.some(p => p === key) && Boolean(perms[key]));
 }
-export type CmsRoleProfile = { id: string; name: string; perms: Record<string, boolean>; system_key: string | null };
+export type CmsRoleProfile = { id: string; name: string; perms: Record<string, boolean>; system_key: string | null; overrides?: Record<string, boolean> | null };
+/** Website-specific deviations from a standard role; exclusive rights are never overridable. */
+export const OVERRIDABLE_PERMISSIONS = ['text', 'images', 'forms', 'stats', 'blocks', 'translate', 'activity', 'pages', 'settings', 'backups'] as const;
+export function standardRolePermissions(key: string, overrides?: Record<string, boolean> | null): Record<string, boolean> {
+  const out = defaultRolePermissions(key);
+  for (const [k, v] of Object.entries(overrides ?? {})) if ((OVERRIDABLE_PERMISSIONS as readonly string[]).includes(k)) out[k] = v;
+  return out;
+}
+/** Returns the new overrides after toggling one right; null when the role matches the standard again. */
+export function nextOverrides(key: string, overrides: Record<string, boolean> | null | undefined, perm: string, value: boolean): Record<string, boolean> | null {
+  if (!(OVERRIDABLE_PERMISSIONS as readonly string[]).includes(perm)) return overrides && Object.keys(overrides).length ? overrides : null;
+  const next = { ...(overrides ?? {}) };
+  if (defaultRolePermissions(key)[perm] === value) delete next[perm]; else next[perm] = value;
+  return Object.keys(next).length ? next : null;
+}
 export function roleAssignment(value: string) {
   if (!value) throw new Error('Kies een rol.');
   return value === ADMIN_ROLE ? { role: 'admin' as const, cmsRoleId: null } : { role: 'editor' as const, cmsRoleId: value };

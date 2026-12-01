@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "3.2.1",
   "execution": "manual-reviewed-only",
   "migrations": [
     {
@@ -89,6 +89,10 @@
     {
       "file": "migrations/0021_exclude_defero_from_no_2fa_count.sql",
       "sha256": "9c5e65f1b993b43fb23c9bff48b392a0128de864af55e6337a17ccaf606773c5"
+    },
+    {
+      "file": "migrations/0022_editable_standard_roles.sql",
+      "sha256": "8052731e2ff148375951d054768810aaafb946ae641029918e5b5a6d990167db"
     }
   ]
 }

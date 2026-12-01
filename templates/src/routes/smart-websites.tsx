@@ -88,6 +88,8 @@ function Dashboard() {
     void claimSuperadmin().then(r => { if (r.granted) window.location.reload(); }).catch(() => undefined);
   }, [session?.user.id, claimSuperadmin]);
   const [tab, setTab] = useState('pages');
+  // The client-sites overview belongs to the Master only: on a client website the tab must never appear, not even for its own administrator.
+  const isMaster = (CMS_CONFIG.masterHosts as readonly string[]).includes(window.location.host);
   const [publishing, setPublishing] = useState(false);
   const siteDomain = useSiteDomain();
   const [ready, setReady] = useState(false);
@@ -190,7 +192,7 @@ function Dashboard() {
                 <TabsTrigger value="pages">{t("Pagina's", 'Pages')}</TabsTrigger>
                 <TabsTrigger value="media" onClick={() => setMediaOpen(true)}>{t('Bestandsbeheer', 'File manager')}</TabsTrigger>
                 {role === 'admin' && <TabsTrigger value="users">{t('Gebruikers & rollen', 'Users & roles')}</TabsTrigger>}
-                {role === 'admin' && <TabsTrigger value="sites">{t('Klantwebsites', 'Client websites')}</TabsTrigger>}
+                {isMaster && role === 'admin' && <TabsTrigger value="sites">{t('Klantwebsites', 'Client websites')}</TabsTrigger>}
                 {can('settings') && <TabsTrigger value="settings">{t('Instellingen', 'Settings')}</TabsTrigger>}
                 {can('activity') && <TabsTrigger value="activity">{t('Activiteit', 'Activity')}</TabsTrigger>}
                 {can('forms') && <TabsTrigger value="forms">{t('Formulieren', 'Forms')}</TabsTrigger>}

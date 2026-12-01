@@ -2,9 +2,13 @@
 // security: true marks a release that every client site must install promptly (daily alert from the master).
 export type ChangelogEntry = { version: string; date: string; changes: string[]; security?: boolean };
 
-export const CMS_VERSION = '3.3.1';
+export const CMS_VERSION = '3.3.2';
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.3.2', date: '2026-12-01',
+    changes: ['Het tabblad Klantwebsites staat alleen nog in de Master; op een klantwebsite is het voor niemand meer zichtbaar, ook niet voor de eigen administrator, en het overzicht zelf opent daar niet meer.'],
+  },
   {
     version: '3.3.1', date: '2026-12-01',
     changes: ['Fotosliders waarvan de slides in een tussenlaag staan (zoals bovenaan Producten bij Mo Des) zijn nu bewerkbaar: foto\'s vervangen, toevoegen, verwijderen en volgorde wijzigen.'],

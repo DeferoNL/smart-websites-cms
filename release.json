@@ -1,5 +1,5 @@
 {
-  "version": "3.3.1",
+  "version": "3.3.2",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -41,6 +41,10 @@
     {
       "file": "checks/src/cms/button-colors.test.ts",
       "sha256": "a65eb03dd261af41056103fe09d7594c8db86d843ccbca34ccdc064f835846b8"
+    },
+    {
+      "file": "checks/src/cms/client-sites-visibility.test.ts",
+      "sha256": "bd909c36d5bb12324df549cb239272dcbeda5ac9b70dfcacd66bf0fff4180864"
     },
     {
       "file": "checks/src/cms/defero-access.test.ts",
@@ -236,11 +240,11 @@
     },
     {
       "file": "migrations/catalog.json",
-      "sha256": "3fb74a6dd286c21a89553d25d5b2e5f80ab70be9ee2b266cbaa268bce3fabb16"
+      "sha256": "7b48f92f4f4074ebb70cf963ff816fda1e5be2736f3ed484c43108c00a488589"
     },
     {
       "file": "package.json",
-      "sha256": "7bec63cedda00bd2480917aad753273d53625c027caa9a7ac8e41724df138053"
+      "sha256": "b557fcacb5581725722e7a94a4043e12d16b119d87cc57b572b650faba6dafb2"
     },
     {
       "file": "README.md",
@@ -456,7 +460,7 @@
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "56c290f5d99c7d0e0555150f8b1957813f58943f1a0d717bac6b619934e192d6"
+      "sha256": "0d97b634fb617ee62dde2ebf2be9cb5e2ffec3b164072a24627d7d8b8afbbead"
     },
     {
       "file": "src/components/ui/button.tsx",
@@ -501,6 +505,10 @@
     {
       "file": "src/components/ui/textarea.tsx",
       "sha256": "16a73cb9abafa2d9a2ea9ec1451c862e13095fa492f9ef359bf54273bdabcc90"
+    },
+    {
+      "file": "src/lib/client-site-order.ts",
+      "sha256": "8450834df842a41962b924c00d2b51dad20985f4aacb33bea27a4b9ce00e080c"
     },
     {
       "file": "src/lib/cms.functions.ts",
@@ -588,11 +596,11 @@
     },
     {
       "file": "templates/src/routes/smart-websites_.sites.tsx",
-      "sha256": "3f426700d81758460b8cb884a5f968186ce699d06f87b92d68d7141ff9e93f2a"
+      "sha256": "4ba02c8bc9c24fc651b1484b34203bb6786f5811c626730dd624da60cae7c255"
     },
     {
       "file": "templates/src/routes/smart-websites.tsx",
-      "sha256": "d742daf7724f694b6032f5d4ce440669be09e823a46cc6d2276ad05ca2ac37e1"
+      "sha256": "375775c6b8969deb458d4a675d63eaab6795c266415728ca1a83d41c7d009951"
     }
   ]
 }

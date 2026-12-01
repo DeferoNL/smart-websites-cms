@@ -5,12 +5,14 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@defero/smart-websites-cms/src/components/ui/button.tsx';
 import { Input } from '@defero/smart-websites-cms/src/components/ui/input.tsx';
 import { CMS_VERSION, CHANGELOG, compareVersions, latestSecurityVersion } from '@defero/smart-websites-cms/src/cms/version.ts';
+import { CMS_CONFIG } from '@defero/smart-websites-cms/src/cms/config.ts';
 import { MANUAL_SITE_VERSION, siteStatus, statsSchema, type SiteStatus, type SiteStats } from '@defero/smart-websites-cms/src/cms/site-report.ts';
 import { updatePrompt } from '@defero/smart-websites-cms/src/cms/update-prompt.ts';
 import { needsMfa } from '@defero/smart-websites-cms/src/cms/TwoFactor.tsx';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 import { addClientSite, issueSiteTicket } from '@defero/smart-websites-cms/src/lib/sso.functions.ts';
+import { compareClientSites } from '@defero/smart-websites-cms/src/lib/client-site-order.ts';
 
 export const Route = createFileRoute('/smart-websites_/sites')({
   ssr: false,
@@ -65,6 +67,8 @@ function SitesOverview() {
 
   const load = async () => {
     setState('loading');
+    // The overview is a Master screen; on a client website it stays closed even for that site's own administrator.
+    if (!(CMS_CONFIG.masterHosts as readonly string[]).includes(window.location.host)) { setState('denied'); return; }
     const { data: u } = await supabase.auth.getUser();
     if (!u.user || (await needsMfa())) { setState('denied'); return; }
     const { data: admin } = await supabase.rpc('has_role', { _user_id: u.user.id, _role: 'admin' });
@@ -83,7 +87,7 @@ function SitesOverview() {
     rows.forEach(r => { c[r.status]++; });
     return c;
   }, [rows]);
-  const shown = rows.filter(r => (filter === 'all' || r.status === filter) && `${r.site_name ?? ''} ${r.host}`.toLowerCase().includes(q.toLowerCase()));
+  const shown = rows.filter(r => (filter === 'all' || r.status === filter) && `${r.site_name ?? ''} ${r.host}`.toLowerCase().includes(q.toLowerCase())).sort(compareClientSites);
   const copy = () => void navigator.clipboard.writeText(updatePrompt()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); });
   const date = (d: string | null | undefined) => (d ? new Date(d).toLocaleDateString('nl-NL') : '–');
 
@@ -96,7 +100,7 @@ function SitesOverview() {
             <h1 className="mt-2 text-2xl font-semibold">Klantwebsites</h1>
             <p className="text-sm text-muted-foreground">Nieuwste versie {CMS_VERSION}{sec ? ` · minimaal veilige versie ${sec}` : ''}</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => setAdding(a => !a)}><Plus className="mr-1 h-4 w-4" />Website toevoegen</Button>
             <Button variant="outline" size="sm" onClick={() => void load()}><RefreshCw className="mr-1 h-4 w-4" />Vernieuwen</Button>
             <Button variant="outline" size="sm" onClick={copy}><Copy className="mr-1 h-4 w-4" />{copied ? 'Gekopieerd' : 'Kopieer update-opdracht'}</Button>
@@ -126,38 +130,45 @@ function SitesOverview() {
             </div>
             <Input placeholder="Zoek op naam of adres" value={q} onChange={e => setQ(e.target.value)} className="max-w-sm" />
             <div className="overflow-x-auto rounded-lg border border-border">
-              <table className="w-full text-sm">
+              <table className="w-full min-w-[960px] table-fixed text-sm">
+                <colgroup>
+                  <col className="w-[30%]" />
+                  <col className="w-[9%]" />
+                  <col className="w-[19%]" />
+                  <col className="w-[9%]" />
+                  <col className="w-[8%]" />
+                  <col className="w-[13%]" />
+                  <col className="w-[12%]" />
+                </colgroup>
                 <thead className="bg-muted/40 text-left text-xs text-muted-foreground">
-                  <tr>{['Website', 'Versie', 'Status', 'Laatst gezien', 'Gebruikers', 'Beheerders', 'Zonder 2FA', 'Concepten', 'Laatst gepubliceerd', 'Ongelezen formulieren', 'Installatie'].map(h => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr>
+                  <tr>{['Website', 'Versie', 'Status', 'Gebruikers', 'Zonder 2FA', 'Laatst gepubliceerd', 'Ongelezen formulieren'].map((h, i) => <th key={h} scope="col" className={`px-3 py-3 font-medium ${i >= 3 ? 'text-center' : 'text-left'}`}>{h}</th>)}</tr>
                 </thead>
                 <tbody>
-                  {shown.length === 0 && <tr><td colSpan={11} className="px-3 py-6 text-center text-muted-foreground">Geen websites gevonden.</td></tr>}
+                  {shown.length === 0 && <tr><td colSpan={7} className="px-3 py-6 text-center text-muted-foreground">Geen websites gevonden.</td></tr>}
                   {shown.map(r => {
                     const s = r.stats;
                     return (
-                      <tr key={r.host} className="border-t border-border">
-                        <td className="px-3 py-2">
-                          <p className="font-medium">{r.site_name || r.host}</p>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <a href={`https://${r.host}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">{r.host}<ExternalLink className="h-3 w-3" /></a>
+                      <tr key={r.host} className="border-t border-border align-middle">
+                        <td className="space-y-2 px-3 py-4">
+                          <div className="space-y-1">
+                            <p className="break-words font-medium">{r.site_name || r.host}</p>
+                            <a href={`https://${r.host}`} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-1 text-xs text-muted-foreground hover:text-foreground"><span className="break-all">{r.host}</span><ExternalLink className="h-3 w-3 shrink-0" /></a>
+                          </div>
+                          <div className="flex items-center gap-3">
                             <Button size="sm" disabled={opening === r.host || (r.version !== MANUAL_SITE_VERSION && compareVersions(r.version, '3.1.0') < 0)} title={r.version === MANUAL_SITE_VERSION ? 'Handmatig toegevoegd: werkt als de website minimaal CMS 3.1.0 heeft' : compareVersions(r.version, '3.1.0') < 0 ? 'Werk deze website eerst bij naar CMS 3.1.0 of hoger' : undefined} className="cms-go" onClick={() => void manage(r.host)} aria-label={`${r.site_name || r.host} bewerken als Defero-beheerder`}><Pencil className="h-3 w-3" />{opening === r.host ? 'Bezig…' : 'Bewerken'}</Button>
                             <a href={`https://${r.host}/smart-websites`} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline">inlogscherm</a>
                           </div>
                         </td>
                         <td className="px-3 py-2 font-medium">{r.version === MANUAL_SITE_VERSION ? <span className="text-muted-foreground">Nog niet aangemeld</span> : r.version}</td>
                         <td className={`px-3 py-2 font-semibold ${TONE[r.status]}`}>{LABEL[r.status]}</td>
-                        <td className="px-3 py-2">{date(r.last_seen)}</td>
                         {s ? (
                           <>
-                            <td className="px-3 py-2">{s.users}</td>
-                            <td className="px-3 py-2">{s.admins}</td>
-                            <td className={`px-3 py-2 ${s.no_2fa > 0 ? 'font-semibold text-unpublished' : ''}`}>{s.no_2fa}</td>
-                            <td className="px-3 py-2">{s.drafts}</td>
-                            <td className="px-3 py-2">{date(s.last_publish)}</td>
-                            <td className={`px-3 py-2 ${s.unread_forms > 0 ? 'font-semibold' : ''}`}>{s.unread_forms}</td>
-                            <td className="px-3 py-2">{s.installed ? 'Afgerond' : <span className="text-unpublished">Open</span>}</td>
+                            <td className="px-3 py-2 text-center tabular-nums">{s.users}</td>
+                            <td className={`px-3 py-2 text-center tabular-nums ${s.no_2fa > 0 ? 'font-semibold text-unpublished' : ''}`}>{s.no_2fa}</td>
+                            <td className="whitespace-nowrap px-3 py-2 text-center tabular-nums">{date(s.last_publish)}</td>
+                            <td className={`px-3 py-2 text-center tabular-nums ${s.unread_forms > 0 ? 'font-semibold' : ''}`}>{s.unread_forms}</td>
                           </>
-                        ) : <td colSpan={7} className="px-3 py-2 text-muted-foreground">Meer gegevens na update naar 3.0.0</td>}
+                        ) : <td colSpan={4} className="px-3 py-2 text-center text-muted-foreground">Meer gegevens na update naar 3.0.0</td>}
                       </tr>
                     );
                   })}

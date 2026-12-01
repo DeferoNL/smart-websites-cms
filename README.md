@@ -23,7 +23,7 @@ uit `src/cms/version.ts`; voorbereiding alleen verhoogt de CMS-versie niet.
 - `@defero/smart-websites-cms/editor`: `CmsEditor`
 - `@defero/smart-websites-cms/slider`: `GallerySlider`
 - `@defero/smart-websites-cms/theme`: `CmsThemeProvider`, `useCmsTheme`
-- `@defero/smart-websites-cms/preview-access`: `PreviewAccess`
+- `@defero/smart-websites-cms/preview-access`: `PreviewAccess` (sinds 3.2.0 een lege component; niet meer renderen)
 - `@defero/smart-websites-cms/tracker`: `trackView`, `sourceFrom`, `deviceFrom`
 - `/version`, `/content`, `/blocks`, `/gallery`: browserveilige hulpfuncties
 - `/src/*`: expliciete bronmodule, inclusief afzonderlijke serverfuncties

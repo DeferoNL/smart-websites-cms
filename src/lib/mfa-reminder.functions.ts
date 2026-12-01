@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { mfaReminderDue } from '../cms/mfa-reminder.ts';
+import { deferoSuperadmin } from '../cms/setup-policy.ts';
 
 /**
  * Called when a signed-in CMS user opens the dashboard. If that user has no
@@ -18,6 +19,8 @@ export const checkMfaReminder = createServerFn({ method: 'POST' })
     const { data: res, error } = await supabaseAdmin.auth.admin.getUserById(context.userId);
     if (error || !res.user) return { missing: false };
     const u = res.user;
+    // Defero superadmins sign in centrally via the master (Google + passkey): no 2FA nag or mail.
+    if (deferoSuperadmin(u.email)) return { missing: false };
     const hasMfa = (u.factors ?? []).some(f => f.status === 'verified');
     if (hasMfa || !u.email) return { missing: !hasMfa };
     const last = (u.app_metadata as Record<string, unknown> | undefined)?.['mfa_reminder_at'] as string | undefined;

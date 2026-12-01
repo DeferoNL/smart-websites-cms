@@ -2,9 +2,13 @@
 // security: true marks a release that every client site must install promptly (daily alert from the master).
 export type ChangelogEntry = { version: string; date: string; changes: string[]; security?: boolean };
 
-export const CMS_VERSION = '3.1.1';
+export const CMS_VERSION = '3.2.0';
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.2.0', date: '2026-12-01',
+    changes: ['Klantwebsites melden zich automatisch bij de Master zodra het beheer geopend wordt; geen lokale beheerdersuitnodiging meer nodig om ze in Klantwebsites te zien.', 'Groene knop Bewerken in Klantwebsites opent de website direct als Administrator via de centrale Defero-inlog.', 'Blokkenbibliotheek wordt bij de eerste beheerderbezoek automatisch eenmalig gevuld; zwevende CMS Beheer-knop verwijderd.', 'Geen 2FA-melding, -herinnering of -telling voor de centrale Defero-beheerders; klantaccounts houden 2FA.'],
+  },
   {
     version: '3.1.1', date: '2026-11-24',
     changes: ['Bezoekersstatistieken versturen paginaweergaven daadwerkelijk; terugval bij geblokkeerde browseropslag en herhaalbare registratie na een mislukte aanvraag.', 'Bewerken en conceptvoorbeelden uitgesloten van de telling; installatie- en update-opdrachten nemen de statistiekenkoppeling expliciet mee.', 'Bezoekerstelling en ingelogd teruglezen getest; bestaande websites behouden hun eigen gegevens en moeten afzonderlijk worden bijgewerkt.'],

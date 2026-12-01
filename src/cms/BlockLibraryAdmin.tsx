@@ -4,10 +4,8 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '../components/ui/button.tsx';
 import { Input } from '../components/ui/input.tsx';
-import { sitePages } from '@/site/cms-adapter';
-import { BLOCK_CATEGORIES, categoryLabel, indexSite } from './block-index.ts';
-import DOMPurify from 'dompurify';
-import { safeBackground } from './block-background.ts';
+import { BLOCK_CATEGORIES, categoryLabel } from './block-index.ts';
+import { indexSiteBlocks } from './block-index-run.ts';
 
 type Row = { id: string; name: string; category: string; hidden: boolean; source: string };
 
@@ -17,37 +15,17 @@ export function BlockLibraryAdmin() {
   const [busy, setBusy] = useState(false);
   const load = useCallback(() => void supabase.from('block_templates').select('id, name, category, hidden, source').order('category').order('name').then(({ data }) => setRows((data ?? []) as Row[])), []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => { const f = () => load(); window.addEventListener('sw-blocks-indexed', f); return () => window.removeEventListener('sw-blocks-indexed', f); }, [load]);
 
   const runIndex = async () => {
     setBusy(true);
-    // Match the real page's CSS without executing forms/scripts or displaying a second page.
-    const computed = new Map<string, { background: string; color: string }[]>();
-    for (const [path, page] of Object.entries(sitePages)) {
-      const host = document.createElement('div');
-      host.inert = true; host.style.cssText = 'position:fixed;left:-100000px;width:1280px;visibility:hidden;pointer-events:none';
-      host.innerHTML = DOMPurify.sanitize(page.html, { FORBID_TAGS: ['script', 'iframe', 'style', 'link'] });
-      document.body.appendChild(host);
-      const sections = Array.from(host.querySelectorAll<HTMLElement>('div.page > section')).filter(el => !el.querySelector('header,nav,footer') && !/\bblock-(121|47|48|55)-\d+\b/.test(el.className));
-      computed.set(path, sections.map(el => { const css = getComputedStyle(el); return { background: css.backgroundColor, color: css.color }; }));
-      host.remove();
-    }
-    const blocks = indexSite(sitePages, (path, _section, i) => {
-      const appearance = computed.get(path)?.[i];
-      if (!appearance) return undefined;
-      // Computed rgb values are browser-generated, never arbitrary stylesheet declarations.
-      const bg = appearance.background.replace(/^rgb\((.*)\)$/, 'rgba($1, 1)');
-      return safeBackground(bg) ? { background: bg, color: appearance.color } : undefined;
-    });
-    const { data: u } = await supabase.auth.getUser();
-    const { data, error } = await supabase.from('block_templates')
-      .upsert(blocks.map(b => ({ ...b, source: 'index', created_by: u.user?.id ?? null })), { onConflict: 'fingerprint', ignoreDuplicates: true })
-      .select('id');
-    setBusy(false);
-    if (error) { toast.error('Indexeren mislukt: ' + error.message); return; }
-    const added = data?.length ?? 0;
-    toast.success(`${added} nieuwe blokken toegevoegd, ${blocks.length - added} al aanwezig.`);
-    void supabase.rpc('log_audit', { _action: 'Blokken geïndexeerd', _target: `${added} nieuw` });
-    load();
+    try {
+      const { added, total } = await indexSiteBlocks();
+      toast.success(`${added} nieuwe blokken toegevoegd, ${total - added} al aanwezig.`);
+      load();
+    } catch (e) {
+      toast.error('Indexeren mislukt: ' + (e instanceof Error ? e.message : 'onbekende fout'));
+    } finally { setBusy(false); }
   };
   const update = async (id: string, patch: Partial<Row>) => {
     const { error } = await supabase.from('block_templates').update(patch).eq('id', id);

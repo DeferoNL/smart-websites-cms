@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Copy, ExternalLink, RefreshCw, Settings } from 'lucide-react';
+import { ArrowLeft, Copy, ExternalLink, Pencil, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@defero/smart-websites-cms/src/components/ui/button.tsx';
 import { Input } from '@defero/smart-websites-cms/src/components/ui/input.tsx';
-import { CMS_VERSION, CHANGELOG, latestSecurityVersion } from '@defero/smart-websites-cms/src/cms/version.ts';
+import { CMS_VERSION, CHANGELOG, compareVersions, latestSecurityVersion } from '@defero/smart-websites-cms/src/cms/version.ts';
 import { siteStatus, statsSchema, type SiteStatus, type SiteStats } from '@defero/smart-websites-cms/src/cms/site-report.ts';
 import { updatePrompt } from '@defero/smart-websites-cms/src/cms/update-prompt.ts';
 import { needsMfa } from '@defero/smart-websites-cms/src/cms/TwoFactor.tsx';
@@ -40,12 +40,15 @@ function SitesOverview() {
   const [copied, setCopied] = useState(false);
   const sec = latestSecurityVersion(CHANGELOG);
   const issue = useServerFn(issueSiteTicket);
+  const [opening, setOpening] = useState<string | null>(null);
   const manage = async (host: string) => {
     const tab = window.open('about:blank', '_blank');
+    setOpening(host);
     try {
       const { url } = await issue({ data: { host } });
       if (tab) tab.location.href = url; else window.location.href = url;
     } catch (e) { tab?.close(); toast.error(e instanceof Error ? e.message : 'Centraal inloggen mislukt.'); }
+    finally { setOpening(null); }
   };
 
   const load = async () => {
@@ -116,7 +119,7 @@ function SitesOverview() {
                           <p className="font-medium">{r.site_name || r.host}</p>
                           <div className="flex flex-wrap items-center gap-2">
                             <a href={`https://${r.host}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">{r.host}<ExternalLink className="h-3 w-3" /></a>
-                            <Button variant="outline" size="sm" onClick={() => void manage(r.host)} aria-label={`Beheer ${r.site_name || r.host} als Defero-beheerder`}><Settings className="h-3 w-3" />Beheer</Button>
+                            <Button size="sm" disabled={opening === r.host || compareVersions(r.version, '3.1.0') < 0} title={compareVersions(r.version, '3.1.0') < 0 ? 'Werk deze website eerst bij naar CMS 3.1.0 of hoger' : undefined} className="cms-go" onClick={() => void manage(r.host)} aria-label={`${r.site_name || r.host} bewerken als Defero-beheerder`}><Pencil className="h-3 w-3" />{opening === r.host ? 'Bezig…' : 'Bewerken'}</Button>
                             <a href={`https://${r.host}/smart-websites`} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline">inlogscherm</a>
                           </div>
                         </td>

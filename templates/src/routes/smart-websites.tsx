@@ -17,6 +17,9 @@ import { listUsers, inviteUser, setUserRole, removeUser } from '@defero/smart-we
 import { getCmsSetup, requestCmsSetup } from '@defero/smart-websites-cms/src/lib/setup.functions.ts';
 import { checkMfaReminder } from '@defero/smart-websites-cms/src/lib/mfa-reminder.functions.ts';
 import { claimMasterSuperadmin, redeemSiteTicket } from '@defero/smart-websites-cms/src/lib/sso.functions.ts';
+import { announceToMaster } from '@defero/smart-websites-cms/src/lib/version.functions.ts';
+import { deferoSuperadmin } from '@defero/smart-websites-cms/src/cms/setup-policy.ts';
+import { autoIndexBlocksOnce } from '@defero/smart-websites-cms/src/cms/block-index-run.ts';
 import { lovable } from '@/integrations/lovable/index';
 import { CMS_CONFIG } from '@defero/smart-websites-cms/src/cms/config.ts';
 import { Button } from '@defero/smart-websites-cms/src/components/ui/button.tsx';
@@ -73,6 +76,13 @@ function Dashboard() {
   const [mfaPending, setMfaPending] = useState<boolean | null>(null);
   useEffect(() => { if (!session) { setMfaPending(null); return; } void needsMfa().then(setMfaPending); }, [session]);
   const claimSuperadmin = useServerFn(claimMasterSuperadmin);
+  const announce = useServerFn(announceToMaster);
+  // Register this website in the master's overview, so Defero can open it via "Bewerken" without a local admin.
+  useEffect(() => {
+    if ((CMS_CONFIG.masterHosts as readonly string[]).includes(window.location.host)) return;
+    void announce().catch(() => undefined);
+  }, [announce]);
+  const isDefero = deferoSuperadmin(session?.user.email);
   useEffect(() => {
     if (!session || !(CMS_CONFIG.masterHosts as readonly string[]).includes(window.location.host)) return;
     void claimSuperadmin().then(r => { if (r.granted) window.location.reload(); }).catch(() => undefined);
@@ -101,6 +111,14 @@ function Dashboard() {
     if (!role || role === 'none') { setMfaMissing(false); return; }
     void mfaCheck({ data: { origin: window.location.origin } }).then(r => setMfaMissing(r.missing)).catch(() => {});
   }, [role]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (role !== 'admin') return;
+    void autoIndexBlocksOnce(window.location.host).then(added => {
+      if (added === null) return;
+      if (added > 0) toast.success(`Blokkenbibliotheek automatisch gevuld met ${added} blokken van deze website.`);
+      window.dispatchEvent(new Event('sw-blocks-indexed'));
+    }).catch(() => undefined);
+  }, [role]);
   const [dashLang, setDashLang] = useState<'nl' | 'en'>('nl');
   const t = (nl: string, en: string) => (dashLang === 'en' ? en : nl);
   useEffect(() => {
@@ -155,7 +173,7 @@ function Dashboard() {
               <UserMenu session={session} role={role} profileName={profileName} can={can} t={t} onAccount={() => setAccountOpen(true)} onBackup={() => setBackupOpen(true)} onStats={() => setStatsOpen(true)} onDns={() => setDnsOpen(true)} onUpdates={() => setUpdatesOpen(true)} />
             </div>
           </header>
-          {mfaMissing && (
+          {mfaMissing && !isDefero && (
             <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-cms-brand/40 bg-cms-brand/10 px-4 py-3 text-sm">
               <ShieldCheck className="h-5 w-5 shrink-0 text-cms-brand" />
               <p className="flex-1">{t('Je account is nog niet optimaal beveiligd. Stel tweestapsverificatie (2FA) in; dit is noodzakelijk voor een goede beveiliging.', 'Your account is not fully secured yet. Set up two-factor authentication (2FA); it is required for proper security.')}</p>
@@ -163,7 +181,9 @@ function Dashboard() {
             </div>
           )}
           {role === null ? <p>Laden…</p> : role === 'none' ? (
-            <p className="text-muted-foreground">Dit account heeft (nog) geen rechten. Vraag de beheerder om een uitnodiging.</p>
+            isDefero && !(CMS_CONFIG.masterHosts as readonly string[]).includes(window.location.host)
+              ? <p className="text-muted-foreground">Dit Defero-account heeft hier nog geen rechten. Open deze website vanuit de Master via <a className="underline" href={`${CMS_CONFIG.masterUrl}/smart-websites/sites`}>Klantwebsites → Bewerken</a>; je wordt dan direct Administrator.</p>
+              : <p className="text-muted-foreground">Dit account heeft (nog) geen rechten. Vraag de beheerder om een uitnodiging.</p>
           ) : (
             <Tabs value={tab} onValueChange={value => { if (value === 'sites') { void router.navigate({ to: '/smart-websites/sites' }); } else { setTab(value); } }}>
               <TabsList className="h-auto flex-wrap justify-start gap-1">
@@ -821,7 +841,9 @@ function Users() {
         {!users ? <p>Laden…</p> : <div className="overflow-hidden rounded-lg border border-border">
           {users.map(u => <div key={u.id} className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3 last:border-0">
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2"><span className="break-all">{u.email}</span> {!u.confirmed && <span className="text-xs text-muted-foreground">(uitgenodigd)</span>}
-              <span className={`cms-status ${u.mfa ? 'cms-status-ok' : 'cms-status-attention'}`}>{u.mfa ? '2FA actief' : '2FA ontbreekt'}</span>
+              {deferoSuperadmin(u.email)
+                ? <span className="cms-status cms-status-ok">Centrale Defero-login</span>
+                : <span className={`cms-status ${u.mfa ? 'cms-status-ok' : 'cms-status-attention'}`}>{u.mfa ? '2FA actief' : '2FA ontbreekt'}</span>}
             </span>
             {u.self ? <span className="text-sm text-muted-foreground">{options.find(r => r.id === roleValue(u))?.name ?? 'Geen rol'} (jij)</span> : <>
               <Select disabled={busy} value={roleValue(u)} onValueChange={v => void run(() => setRole({ data: { userId: u.id, ...roleAssignment(v) } }), 'Rol aangepast')}>

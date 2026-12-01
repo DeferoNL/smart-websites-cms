@@ -1,5 +1,5 @@
 {
-  "version": "3.1.1",
+  "version": "3.2.0",
   "execution": "manual-reviewed-only",
   "migrations": [
     {
@@ -85,6 +85,10 @@
     {
       "file": "migrations/0020_client_site_stats.sql",
       "sha256": "ebbe550213a44c86e970588a0a04113a8a9ed493b233716e99383bb574d031c1"
+    },
+    {
+      "file": "migrations/0021_exclude_defero_from_no_2fa_count.sql",
+      "sha256": "9c5e65f1b993b43fb23c9bff48b392a0128de864af55e6337a17ccaf606773c5"
     }
   ]
 }

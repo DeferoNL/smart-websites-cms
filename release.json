@@ -1,5 +1,5 @@
 {
-  "version": "3.1.1",
+  "version": "3.2.0",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -23,6 +23,10 @@
       "sha256": "2c77ec402ecaa72e41d0be0808efd595ef09ef49542fe012a601a1e140c215d7"
     },
     {
+      "file": "checks/src/cms/block-auto-index.test.ts",
+      "sha256": "4f275e6a640b5c0be426e77999bb9939386ea7547bdbe3b39020cb577f01fc8f"
+    },
+    {
       "file": "checks/src/cms/block-background.test.ts",
       "sha256": "9512f81c45621373facc82c15cb29b8d57b29df7c424a8fc77aaa86523d1fc53"
     },
@@ -37,6 +41,10 @@
     {
       "file": "checks/src/cms/button-colors.test.ts",
       "sha256": "a65eb03dd261af41056103fe09d7594c8db86d843ccbca34ccdc064f835846b8"
+    },
+    {
+      "file": "checks/src/cms/defero-access.test.ts",
+      "sha256": "816bdfa1341e4f7ecdc64c755f22ae82e9086d63675c25cfbf9c8362ff66f3c7"
     },
     {
       "file": "checks/src/cms/editor-options.test.ts",
@@ -55,6 +63,10 @@
       "sha256": "4d5f6fccfeab1558de32c60772e575e86546dce320b47a81705c383cfc0e7c57"
     },
     {
+      "file": "checks/src/cms/master-announce.test.ts",
+      "sha256": "56b474fba690818ecdb8fbddf569176c10011ca711e9b0265cb38e026d0010ca"
+    },
+    {
       "file": "checks/src/cms/media-folders.test.ts",
       "sha256": "0727555e2e205fdc029a2b270c3a71969893224803ae6431fb9adabb7ab554f6"
     },
@@ -69,10 +81,6 @@
     {
       "file": "checks/src/cms/password-session.test.ts",
       "sha256": "1ee9bbdc77e72d529c029c563ace43ad335b82aa56f79d3634a0b8e7b2db9f1d"
-    },
-    {
-      "file": "checks/src/cms/preview-access.test.ts",
-      "sha256": "0bd8e72326fe617383c913df4be5c07ec3ea33281dc70b54359394dee5868add"
     },
     {
       "file": "checks/src/cms/public-cms-compat.test.ts",
@@ -124,7 +132,7 @@
     },
     {
       "file": "integration/styles.reference.css",
-      "sha256": "4c43625d6a97522848db46510a4e23df1e0db44827ae37694f9bfae3cdf22496"
+      "sha256": "a21b8240742c26eda082ad4a2ddff69010e8d6eeed13532604bf4c057b51c28d"
     },
     {
       "file": "migrations/0000_migration.sql",
@@ -211,20 +219,28 @@
       "sha256": "ebbe550213a44c86e970588a0a04113a8a9ed493b233716e99383bb574d031c1"
     },
     {
+      "file": "migrations/0021_exclude_defero_from_no_2fa_count.sql",
+      "sha256": "9c5e65f1b993b43fb23c9bff48b392a0128de864af55e6337a17ccaf606773c5"
+    },
+    {
       "file": "migrations/catalog.json",
-      "sha256": "31cc8d4a240dee4f4805cf68820847a5c0840c5d32425d5b98263306cf4266ad"
+      "sha256": "4cce8f5e9a3461847ff304e255661e33603c08c4b81b89bfcffd0f6436aef7ed"
     },
     {
       "file": "package.json",
-      "sha256": "41b04aae7331c63f3b95c9669685bd69ea539b75a4d810337b9c8db436589491"
+      "sha256": "18fb45045787143221c3eb4f2d38e24581f9a6fb72f490b6092a5278d4b874d2"
     },
     {
       "file": "README.md",
-      "sha256": "2533c31f4b24e8afbf78e21a0bf1c7d14524da4f068d09b414bd4eb6209f8b33"
+      "sha256": "4f7d8f1b3eb3ee21e76bd8fa2497b20991fbf1d389eebf2c531af768bfc3aa2e"
     },
     {
       "file": "src/cms/AccountMenu.tsx",
       "sha256": "25d1a832fef04a158ef756b43074c902b0795ed5913d363c4452d630caba046d"
+    },
+    {
+      "file": "src/cms/block-auto-index.ts",
+      "sha256": "909c3c470ba25664918d664895788d05ce549cc8b4d4d27143da799cee0411c7"
     },
     {
       "file": "src/cms/block-background.css",
@@ -233,6 +249,10 @@
     {
       "file": "src/cms/block-background.ts",
       "sha256": "3e917a523739943fc21ecbb6098938cdcb83e4a457892d73b7e7aa0bfea5e895"
+    },
+    {
+      "file": "src/cms/block-index-run.ts",
+      "sha256": "bcc058a72f85a8d9583386265dcc651c32492cb5e05bbed271458ad395a280db"
     },
     {
       "file": "src/cms/block-index.ts",
@@ -248,7 +268,7 @@
     },
     {
       "file": "src/cms/BlockLibraryAdmin.tsx",
-      "sha256": "0eef21c7cf004d585a618864e33cc9e5af9856c578b14801935605258b901ccf"
+      "sha256": "851bc382d9f2b98dc43f689a890d3d18fcd821e3f8afc64256fa3a0f3f42dafa"
     },
     {
       "file": "src/cms/blocks.ts",
@@ -307,6 +327,10 @@
       "sha256": "ce18690893f0669d073741fa2919ecb01842609aaf54af79356cadd235c80642"
     },
     {
+      "file": "src/cms/master-announce.ts",
+      "sha256": "546b6867fdca0434c3e5b975daa62aa0234c3039df35b956d76f7f204338a06b"
+    },
+    {
       "file": "src/cms/media-folders.ts",
       "sha256": "f6c7c133926b2b6b380d824c54c6e70a2ad5b80f773bed1d834af0da6540f111"
     },
@@ -327,16 +351,12 @@
       "sha256": "9b197f83b545f2de7338bec9dfaa8f9394bf016563dcea3653bdd0a0ec385189"
     },
     {
-      "file": "src/cms/preview-access.ts",
-      "sha256": "e29c18f0c46db0be99c3d48443cecc4d06e0865ba94b11bd1698196bbd8de4d4"
-    },
-    {
       "file": "src/cms/preview-store.ts",
       "sha256": "10d304ac2e58961beb75a214d1c4b3f776d2edf8f07f2df9cb668f0a172ce725"
     },
     {
       "file": "src/cms/PreviewAccess.tsx",
-      "sha256": "d60a5939bb0a36a5a0ce24cbc1f2f7858adc477979208c76aa8786a942cadc2d"
+      "sha256": "46b678b9bb35d7eed6a301d29997108d4cfba13a22bac988e9b59cdc8e75dc4e"
     },
     {
       "file": "src/cms/published-media.ts",
@@ -412,7 +432,7 @@
     },
     {
       "file": "src/cms/update-prompt.ts",
-      "sha256": "7c0014395a574cfbd5020db796661ff78591e9ea866cb03f59f4167b41f4d674"
+      "sha256": "c0eb8508a536603c357268e76a28104939dae68077a015fa8391416dc238a3b6"
     },
     {
       "file": "src/cms/UpdatesDialog.tsx",
@@ -420,7 +440,7 @@
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "20d62abfb64f67435cd6d4c6b8f154217aca68da0d48cd884c72d9b059d5fd8f"
+      "sha256": "c1f729b8ffee99536204efa099b4626d33931397fd4d03be933aef3c08a2a1b6"
     },
     {
       "file": "src/components/ui/button.tsx",
@@ -476,7 +496,7 @@
     },
     {
       "file": "src/lib/mfa-reminder.functions.ts",
-      "sha256": "a63b7b2e30e64f631d211510289302735cf339ee33f17ff1f1eeddebe0ac85a1"
+      "sha256": "4f033d0acaf557a3a968ceb78d0427d60ca0bf95fc65ed60fbce258249ca0086"
     },
     {
       "file": "src/lib/public-cms-compat.ts",
@@ -524,11 +544,15 @@
     },
     {
       "file": "src/lib/version.functions.ts",
-      "sha256": "c3513dea7a297df03cdf79284fc3b62dd92032967d01704a1373c9140215b7a6"
+      "sha256": "ea3ae2c52963fed5fc569c0728d24cfce6621653d1f90c3597d113dee9b65ac5"
+    },
+    {
+      "file": "src/lib/version.server.ts",
+      "sha256": "69203b21b5d8a2d604d0f35a2782ef0a6a30c948cd348b68e9e1f4a3d992a4d9"
     },
     {
       "file": "styles/admin.css",
-      "sha256": "b5ddebfd9d11b3b431a5d4427dda32d45f78759f2f62f9901843f0cce5a995ed"
+      "sha256": "fed9523e0c7c6301ae762a6088ee5eb77f44c25cdd7045d6f6dcdf93e1fd698b"
     },
     {
       "file": "templates/src/routes/api/public/cms-version.ts",
@@ -548,11 +572,11 @@
     },
     {
       "file": "templates/src/routes/smart-websites_.sites.tsx",
-      "sha256": "5f2597fd48701032a29fa630e0648bfca2ef990413b59a148dd28eed05c76d09"
+      "sha256": "212487cf2cf4ba56f2c56da1bb33c76af1f19a0dfe5ba46897815836d1cde5d0"
     },
     {
       "file": "templates/src/routes/smart-websites.tsx",
-      "sha256": "41ffb87ac7b3d55fff0fba25dcfcdb9651bedf0b2e1de2da66a10a50837e1663"
+      "sha256": "27a8181627e3ff8aa88071e8ec669bb6871c1ed8dbee1321724136234e83d084"
     }
   ]
 }

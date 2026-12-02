@@ -3,7 +3,7 @@ export const PERMISSION_LABELS = [
   ['text', 'Teksten, links en knoppen wijzigen'], ['images', "Foto's wijzigen en uploaden"],
   ['forms', 'Formulierinzendingen beheren'], ['stats', 'Statistieken bekijken'],
   ['blocks', 'Blokken verschuiven, dupliceren en invoegen'], ['translate', 'Vertalingen bewerken'],
-  ['activity', 'Activiteit bekijken'], ['pages', "Pagina's en structuur beheren"],
+  ['activity', 'Activiteit bekijken'],  ['pages', "Pagina's en structuur beheren"],
   ['settings', 'Site-instellingen wijzigen'], ['backups', 'Back-ups maken'],
 ] as const;
 export const BUILDER_PERMISSION_LABELS = [['buttonColors', 'Knopkleuren aanpassen'], ['restore', 'Back-ups terugzetten']] as const;
@@ -11,7 +11,7 @@ export const ADMIN_ONLY_PERMISSIONS = ['users', 'dns', 'updates'] as const;
 export function defaultRolePermissions(key: string): Record<string, boolean> {
   const advanced = key === 'webbuilder' || key === 'advanced';
   return { text: true, images: true, forms: true, stats: true, blocks: advanced, translate: advanced,
-    activity: advanced, pages: key === 'webbuilder', settings: key === 'webbuilder', backups: key === 'webbuilder',
+    activity: false, pages: key === 'webbuilder', settings: key === 'webbuilder', backups: key === 'webbuilder',
     users: false, dns: false, updates: false, restore: key === 'webbuilder', buttonColors: key === 'webbuilder' };
 }
 export function rolePermissionAllowed(admin: boolean, perms: Record<string, boolean>, key: string) {

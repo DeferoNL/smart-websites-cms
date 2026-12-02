@@ -9,6 +9,10 @@ describe('editable standard roles', () => {
   it('turning a right off for Advanced is allowed', () => {
     expect(standardRolePermissions('advanced', nextOverrides('advanced', null, 'translate', false))['translate']).toBe(false);
   });
+  it('Activiteit staat standaard uit maar kan bewust aan een rol worden gegeven', () => {
+    expect(standardRolePermissions('webbuilder')['activity']).toBe(false);
+    expect(standardRolePermissions('webbuilder', nextOverrides('webbuilder', null, 'activity', true))['activity']).toBe(true);
+  });
   it('setting a right back to the standard value clears the deviation', () => {
     expect(nextOverrides('basic', { blocks: true }, 'blocks', false)).toBeNull();
   });

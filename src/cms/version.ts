@@ -2,9 +2,13 @@
 // security: true marks a release that every client site must install promptly (daily alert from the master).
 export type ChangelogEntry = { version: string; date: string; changes: string[]; security?: boolean };
 
-export const CMS_VERSION = '3.3.2';
+export const CMS_VERSION = '3.3.3';
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.3.3', date: '2026-12-02', security: true,
+    changes: ['Het conceptvoorbeeld is alleen nog om te bekijken op desktop, tablet en telefoon; bewerken, publiceren en geschiedenis staan daar niet meer.', 'Activiteit staat standaard alleen aan voor de Administrator; per rol bewust aan te zetten.', 'Controle: openbare registratie moet uitstaan; nieuwe gebruikers alleen via uitnodiging.'],
+  },
   {
     version: '3.3.2', date: '2026-12-01',
     changes: ['Het tabblad Klantwebsites staat alleen nog in de Master; op een klantwebsite is het voor niemand meer zichtbaar, ook niet voor de eigen administrator, en het overzicht zelf opent daar niet meer.'],

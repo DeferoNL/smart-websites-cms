@@ -1,5 +1,5 @@
 {
-  "version": "3.3.2",
+  "version": "3.3.3",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -96,7 +96,7 @@
     },
     {
       "file": "checks/src/cms/roles.test.ts",
-      "sha256": "eeda73d7ca928b4f6cdc35c6924f2892beaec89431c137a356712c9e224c4c63"
+      "sha256": "aa4caf00ab3f445e45f7d24dd1c013198aa8b2fe733c72312a22da0a5f8833fa"
     },
     {
       "file": "checks/src/cms/setup-policy.test.ts",
@@ -116,7 +116,7 @@
     },
     {
       "file": "checks/src/cms/standard-role-overrides.test.ts",
-      "sha256": "d644b2eaa1da966e88258527aabb31f3c1a1333f80218cf8a4713054c1828abe"
+      "sha256": "2aeb71bb3301238f3e598dd1c842b45244f5917bcf20daece70891d14072fbb0"
     },
     {
       "file": "checks/src/cms/stats-loading.test.tsx",
@@ -239,12 +239,20 @@
       "sha256": "0796a6b1a49a03fd19cbe36c74115c286c544706abc1d302a20ebc95a9e48e5b"
     },
     {
+      "file": "migrations/0024_activity_admin_only.sql",
+      "sha256": "56a6058849dd46652e90614a3570c6117dcc8dc79f0ab51ede4eaade869cde6d"
+    },
+    {
+      "file": "migrations/0025_activity_default_off_overridable.sql",
+      "sha256": "59cd85a5f8127caa0a1392611035938572d998c515dee02e4a607d1c3277fa70"
+    },
+    {
       "file": "migrations/catalog.json",
-      "sha256": "7b48f92f4f4074ebb70cf963ff816fda1e5be2736f3ed484c43108c00a488589"
+      "sha256": "665eb9fb322b9ddaa1f3b94a9174aa9690b70fe1bdcb34eb453a841f9943fc82"
     },
     {
       "file": "package.json",
-      "sha256": "b557fcacb5581725722e7a94a4043e12d16b119d87cc57b572b650faba6dafb2"
+      "sha256": "ec9237c8e01cb75e9630c2824e1637ef7c6640cb4253b4e87bfed0dee24021e8"
     },
     {
       "file": "README.md",
@@ -308,7 +316,7 @@
     },
     {
       "file": "src/cms/Editor.tsx",
-      "sha256": "4402daf6065fd9b547dcdeb4a24e6948bf4f19ec65c6fcd86ed5dd22fecbd05f"
+      "sha256": "da15d60db52750a3f26afe630b3d07f2012fbf4479507eab9fa460402438d8cb"
     },
     {
       "file": "src/cms/FormatBar.tsx",
@@ -380,7 +388,7 @@
     },
     {
       "file": "src/cms/roles.ts",
-      "sha256": "8c2d68077060f9256ceca8499498e7bc65be9e8e08767c4994b3f2cd274728a9"
+      "sha256": "b70cf1e9784adb69ac08006c6bc41dce42d4944530b7bbb505674e01647b2793"
     },
     {
       "file": "src/cms/seo-ai.ts",
@@ -460,7 +468,7 @@
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "0d97b634fb617ee62dde2ebf2be9cb5e2ffec3b164072a24627d7d8b8afbbead"
+      "sha256": "36ba5993fdb22c727119c8c62c4439de308d842cb25ef1545509ca0cd747b54e"
     },
     {
       "file": "src/components/ui/button.tsx",

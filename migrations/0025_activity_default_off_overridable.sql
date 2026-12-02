@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION public.has_perm(_user_id uuid, _perm text)
+ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public'
+AS $function$ SELECT public.role_check_allowed(_user_id) AND (public.has_role(_user_id,'admin') OR (_perm NOT IN ('users','dns','updates') AND EXISTS (SELECT 1 FROM public.user_roles ur LEFT JOIN public.cms_roles c ON c.id=ur.cms_role_id WHERE ur.user_id=_user_id AND ur.role='editor' AND CASE WHEN _perm IN ('restore','buttonColors') THEN c.system_key='webbuilder' ELSE COALESCE(((CASE WHEN c.system_key IS NOT NULL THEN public.cms_default_perms(c.system_key) || COALESCE(c.overrides,'{}'::jsonb) ELSE c.perms END)->>_perm)::boolean,_perm IN ('text','images','forms','stats')) END))) $function$;
+CREATE OR REPLACE FUNCTION public.cms_default_perms(_key text)
+ RETURNS jsonb LANGUAGE sql IMMUTABLE SET search_path TO 'public'
+AS $function$ SELECT jsonb_build_object('text',true,'images',true,'forms',true,'stats',true,'blocks',_key IN ('webbuilder','advanced'),'translate',_key IN ('webbuilder','advanced'),'activity',false,'pages',_key='webbuilder','settings',_key='webbuilder','backups',_key='webbuilder','users',false,'dns',false,'updates',false,'restore',_key='webbuilder','buttonColors',_key='webbuilder') $function$;

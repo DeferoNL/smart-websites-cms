@@ -235,18 +235,7 @@ export function CmsEditor() {
         </> : !editing ? (
           lockedLang
             ? <span className="px-2 text-sm text-muted-foreground">Deze taal wordt automatisch vertaald. Bewerk de pagina in de standaardtaal.</span>
-            : <>
-                {previewing && <span className="px-2 text-sm text-muted-foreground">Voorbeeld van het concept</span>}
-                <Button size="sm" onClick={() => { setPreviewing(false); void startEditing(); }}>Pagina bewerken</Button>
-                {previewing && <Button size="sm" disabled={busy} className="bg-success text-success-foreground hover:bg-success/90" onClick={async () => {
-                  setBusy(true);
-                  const { data: d } = await supabase.from('page_content').select('data, layout').eq('path', page).eq('state', 'draft').maybeSingle();
-                  const { data: u } = await supabase.auth.getUser();
-                  const { error } = d ? await supabase.from('page_content').upsert({ path: page, state: 'published', data: d.data, layout: d.layout, updated_by: u.user?.id ?? null, updated_at: new Date().toISOString() }) : { error: null };
-                  setBusy(false);
-                  if (error) toast.error('Publiceren mislukt: ' + error.message); else toast.success('Gepubliceerd — bezoekers zien de wijzigingen nu.');
-                }}>Publiceren</Button>}
-              </>
+            : <Button size="sm" onClick={() => void startEditing()}>Pagina bewerken</Button>
         ) : (
           <>
             <span className="px-2 text-sm text-muted-foreground">{status}</span>
@@ -255,7 +244,7 @@ export function CmsEditor() {
             <Button size="icon" variant="outline" title="Voorbeeld bekijken" aria-label="Voorbeeld bekijken" disabled={busy} onClick={() => void showPreview()}><Eye className="h-4 w-4" /></Button>
           </>
         )}
-        {!previewing && <Button size="sm" variant="outline" onClick={() => setHistoryOpen(true)}>Geschiedenis</Button>}
+        {!previewing && editing && <Button size="sm" variant="outline" onClick={() => setHistoryOpen(true)}>Geschiedenis</Button>}
         <Button size="sm" variant="secondary" disabled={busy && !changes} onClick={() => void backToDashboard()}>← Terug naar dashboard</Button>
       </div>
       {editing && perms.blocks && (

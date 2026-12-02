@@ -1,5 +1,5 @@
 {
-  "version": "3.3.2",
+  "version": "3.3.3",
   "execution": "manual-reviewed-only",
   "migrations": [
     {
@@ -97,6 +97,14 @@
     {
       "file": "migrations/0023_bind_role_checks_to_caller.sql",
       "sha256": "0796a6b1a49a03fd19cbe36c74115c286c544706abc1d302a20ebc95a9e48e5b"
+    },
+    {
+      "file": "migrations/0024_activity_admin_only.sql",
+      "sha256": "56a6058849dd46652e90614a3570c6117dcc8dc79f0ab51ede4eaade869cde6d"
+    },
+    {
+      "file": "migrations/0025_activity_default_off_overridable.sql",
+      "sha256": "59cd85a5f8127caa0a1392611035938572d998c515dee02e4a607d1c3277fa70"
     }
   ]
 }

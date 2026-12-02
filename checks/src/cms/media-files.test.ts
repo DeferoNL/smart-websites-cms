@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { autoCategory, contentMatches, isAllowedUpload, seoFileName } from './media-files';
+import { autoCategory, contentMatches, isAllowedUpload, mediaFileName, seoFileName } from './media-files';
 import { sanitizeSvg } from './svg-sanitize';
 
 const enc = (s: string) => new TextEncoder().encode(s);
@@ -39,6 +39,11 @@ describe('seo file names and categories', () => {
     expect(seoFileName('Knippen Kapper Één & Co!', 'shutterstock-1.jpg')).toBe('knippen-kapper-een-en-co.jpg');
     expect(seoFileName('mooi-haar.jpg', 'x.jpg')).toBe('mooi-haar.jpg');
     expect(seoFileName('!!!', 'x.jpg')).toBeNull();
+  });
+  it('shows the active photo name from both original and renamed media URLs', () => {
+    expect(mediaFileName('/images/Beste%20foto.jpg')).toBe('Beste foto.jpg');
+    expect(mediaFileName('https://cms.example/cms-media/n/nieuwe-productfoto.webp?v=2')).toBe('nieuwe-productfoto.webp');
+    expect(mediaFileName('/cms-media/n/andere-foto.png')).toBe('andere-foto.png');
   });
   it('sorts uploads into the main categories', () => {
     expect(autoCategory('intro.mp4', 'video')).toBe('videos');

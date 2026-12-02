@@ -20,6 +20,7 @@ import { Checkbox } from '../components/ui/checkbox.tsx';
 import { setCmsPreview } from './preview-store.ts';
 import { sitePages as originalPages, sourceOf } from '@/site/cms-adapter';
 import { GALLERY_EFFECTS, GALLERY_MAX_SPEED, GALLERY_MIN_SPEED, safeGallery, removeGalleryPhoto, type GallerySettings, type GalleryPhoto } from './gallery.ts';
+import { mediaFileName } from './media-files.ts';
 import { Slider } from '../components/ui/slider.tsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select.tsx';
 
@@ -415,7 +416,10 @@ function PhotoDialog({ img, onClose, onPickOther, onSave }: { img: HTMLImageElem
   return (
     <Dialog open onOpenChange={o => { if (!o) onClose(); }}>
       <DialogContent className="max-w-2xl">
-        <DialogHeader><DialogTitle>Afbeelding bewerken</DialogTitle></DialogHeader>
+        <DialogHeader>
+          <DialogTitle>Afbeelding bewerken</DialogTitle>
+          <p aria-live="polite" className="break-all text-sm text-muted-foreground">{mediaFileName(img.currentSrc || img.src)}</p>
+        </DialogHeader>
         <div className="grid gap-5 sm:grid-cols-[1fr_auto]">
           <div>
             <p className="mb-2 text-sm text-muted-foreground">Zo komt de foto op de website te staan:</p>

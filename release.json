@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "3.4.1",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -72,11 +72,11 @@
     },
     {
       "file": "checks/src/cms/media-files.test.ts",
-      "sha256": "1114d2b90086c187cbe526cda91a89526865bb82e6355fcee9177c667badf2fd"
+      "sha256": "409165b0d38ac8ceac6f0d5fbebc12fa748ce793a50671214485c83afb28c0d4"
     },
     {
       "file": "checks/src/cms/media-folders.test.ts",
-      "sha256": "80843fbbf4dd5e6c55eaaa9dd8d46fed5b3b9dbf4874f884c0ca9869e6ac0d7f"
+      "sha256": "b64a3c2bed23a3482f195ee9acbbd3a9e247d5da071d0d3d0a05521490518ef5"
     },
     {
       "file": "checks/src/cms/mfa-reminder.test.ts",
@@ -256,11 +256,11 @@
     },
     {
       "file": "migrations/catalog.json",
-      "sha256": "71f09ebad2a103e915c94e689ea967e21406751a96e1f37be214c24f0f3662a2"
+      "sha256": "585ff27948de7445ab5ed8809324afa18706d493a49c05088454500546960ee9"
     },
     {
       "file": "package.json",
-      "sha256": "1af4d7f9b703f3906f86c055c07ac5a4231a48c8437d40b0351e557810c752f9"
+      "sha256": "3f60c717ae5f12f49a304b1c857bc452c155d6b0e4cc9e890b6e21017b3ab31b"
     },
     {
       "file": "README.md",
@@ -324,7 +324,7 @@
     },
     {
       "file": "src/cms/Editor.tsx",
-      "sha256": "da15d60db52750a3f26afe630b3d07f2012fbf4479507eab9fa460402438d8cb"
+      "sha256": "5713a00e1f0a8049378071abc5a0c59e1c5b8bfdb0f14872b360d947f6f4ceff"
     },
     {
       "file": "src/cms/FormatBar.tsx",
@@ -364,15 +364,15 @@
     },
     {
       "file": "src/cms/media-files.ts",
-      "sha256": "80d4120e4c8a5166e4d35e44d7c35307b6762cf10bbe3012ce124150eba093ab"
+      "sha256": "819d477bb8a64ca95ab01babfaf66d5fe778a7a75e873e1f85bd442dbf656936"
     },
     {
       "file": "src/cms/media-folders.ts",
-      "sha256": "4dbb12e507a54533f78f89d9c0d033d7474e5bd3340d4b0437c413693c18395b"
+      "sha256": "44ce69b5369d69b2fcbdd9a14ffe7840b760e36df0ce51ee1050b76da689b77b"
     },
     {
       "file": "src/cms/MediaManager.tsx",
-      "sha256": "ac7dbbc0bb98af51c1ec420bd3f5a49b8055584319bffdb697b8dea9e9bd0e7f"
+      "sha256": "f2289ccf90354bcf82d2fee7d2ef925998ee0b3325804946c9685ab44f77d73c"
     },
     {
       "file": "src/cms/mfa-reminder.ts",
@@ -484,7 +484,7 @@
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "a552002134bb79de8002f229f53373e375c3ce261a832a569f75a4e4260dee0c"
+      "sha256": "ff1ebb3ffce47bd00a7ab1a18ad75bb2210a03a22b80b59f57d5a82ec2fc9282"
     },
     {
       "file": "src/components/ui/button.tsx",
@@ -624,7 +624,7 @@
     },
     {
       "file": "templates/src/routes/smart-websites_.sites.tsx",
-      "sha256": "4ba02c8bc9c24fc651b1484b34203bb6786f5811c626730dd624da60cae7c255"
+      "sha256": "a765dd777a1922a40504d2770dbc897b08f756b4e5d837fbd2134552604127d8"
     },
     {
       "file": "templates/src/routes/smart-websites.tsx",

@@ -77,6 +77,16 @@ export function seoFileName(input: string, currentName: string) {
   return base && ext ? `${base}.${ext}` : null;
 }
 
+/** Human-readable file name for the currently selected image, including renamed CMS media. */
+export function mediaFileName(source: string) {
+  try {
+    const part = new URL(source, 'https://cms.local').pathname.split('/').filter(Boolean).pop() ?? '';
+    return decodeURIComponent(part) || 'Afbeelding';
+  } catch {
+    return 'Afbeelding';
+  }
+}
+
 /** Folder an upload goes to when uploaded into the general Bestanden folder; null keeps it there. */
 export function autoCategory(name: string, kind: MediaKind): MediaCategory | null {
   if (kind === 'video') return 'videos';

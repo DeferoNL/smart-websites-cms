@@ -10,7 +10,8 @@ export function sortMediaFolders<T extends MediaFolder>(folders: T[]): T[] {
 }
 
 export function belongsToMediaFolder(item: { folderId?: string | null }, folder: MediaFolderKey) {
-  return folder === 'all' || (folder.startsWith('f:') && item.folderId === folder.slice(2));
+  // "Bestanden" is a real folder for unassigned items, never a combined overview.
+  return folder === 'all' ? item.folderId == null : item.folderId === folder.slice(2);
 }
 
 export function mediaFolderName(folderId: string | null | undefined, folders: MediaFolder[]) {

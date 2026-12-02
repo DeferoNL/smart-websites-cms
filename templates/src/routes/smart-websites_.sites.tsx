@@ -156,7 +156,6 @@ function SitesOverview() {
                           </div>
                           <div className="flex items-center gap-3">
                             <Button size="sm" disabled={opening === r.host || (r.version !== MANUAL_SITE_VERSION && compareVersions(r.version, '3.1.0') < 0)} title={r.version === MANUAL_SITE_VERSION ? 'Handmatig toegevoegd: werkt als de website minimaal CMS 3.1.0 heeft' : compareVersions(r.version, '3.1.0') < 0 ? 'Werk deze website eerst bij naar CMS 3.1.0 of hoger' : undefined} className="cms-go" onClick={() => void manage(r.host)} aria-label={`${r.site_name || r.host} bewerken als Defero-beheerder`}><Pencil className="h-3 w-3" />{opening === r.host ? 'Bezig…' : 'Bewerken'}</Button>
-                            <a href={`https://${r.host}/smart-websites`} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline">inlogscherm</a>
                           </div>
                         </td>
                         <td className="px-3 py-2 font-medium">{r.version === MANUAL_SITE_VERSION ? <span className="text-muted-foreground">Nog niet aangemeld</span> : r.version}</td>

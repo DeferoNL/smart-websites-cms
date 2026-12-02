@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { belongsToMediaFolder, mediaFolderName } from './media-folders';
 
 describe('media folder choices', () => {
-  it('shows all files in the main folder, including files in extra folders', () => {
+  it('shows only unassigned files in Bestanden, never duplicates from other folders', () => {
     expect(belongsToMediaFolder({ folderId: null }, 'all')).toBe(true);
-    expect(belongsToMediaFolder({ folderId: 'photos' }, 'all')).toBe(true);
+    expect(belongsToMediaFolder({ folderId: 'photos' }, 'all')).toBe(false);
     expect(belongsToMediaFolder({}, 'all')).toBe(true);
   });
   it('shows only assigned files in an extra folder', () => {

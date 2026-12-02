@@ -19,6 +19,8 @@ type FolderKey = MediaFolderKey;
 
 const QUALITY = [{ l: 'Laag', v: 60 }, { l: 'Gemiddeld', v: 75 }, { l: 'Hoog', v: 85 }, { l: 'Max', v: 100 }];
 const SIZES = [{ l: '1280 px', v: 1280 }, { l: '1920 px', v: 1920 }, { l: '2560 px', v: 2560 }, { l: 'Geen resize', v: 0 }];
+const originalSiteMedia = siteMedia.filter(s => s.folder !== 'icons');
+const originalSiteUrls = new Set(originalSiteMedia.map(s => s.url));
 
 export const kb = (n?: number) => (n == null ? '–' : n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} kB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
 
@@ -66,7 +68,7 @@ export function MediaManager({ open, onClose, initialAlt = '', accept = 'image',
     const { data } = await supabase.from('media').select('*').order('created_at', { ascending: false });
     const rows = (data ?? []).map((m): Item => ({
       key: m.id, id: m.id, storagePath: m.storage_path, url: m.url, name: m.name ?? m.storage_path, alt: m.alt ?? '',
-      folder: 'uploads', kind: m.kind === 'video' ? 'video' : m.kind === 'document' ? 'document' : 'image',
+      folder: originalSiteUrls.has(m.url) ? 'site' : 'uploads', kind: m.kind === 'video' ? 'video' : m.kind === 'document' ? 'document' : 'image',
       type: (uploadRule(m.name ?? '')?.ext ?? (m.mime ?? '').split('/')[1] ?? '').toUpperCase(), mime: m.mime ?? undefined, size: m.size_bytes ?? undefined, folderId: m.folder_id,
     }));
     setUploads(rows);
@@ -74,12 +76,12 @@ export function MediaManager({ open, onClose, initialAlt = '', accept = 'image',
   }, []);
   useEffect(() => { if (open) { void load(); setSel(null); setAlt(initialAlt); } }, [open, load, initialAlt]);
 
-  const all = useMemo<Item[]>(() => [...uploads, ...siteMedia.filter(s => s.folder !== 'icons').map(s => ({ key: s.url, url: s.url, name: s.name, alt: '', folder: 'site' as const, kind: 'image' as const, type: s.type }))], [uploads]);
+  const all = useMemo<Item[]>(() => [...uploads, ...originalSiteMedia.filter(s => !uploads.some(u => u.url === s.url)).map(s => ({ key: s.url, url: s.url, name: s.name, alt: '', folder: 'site' as const, kind: 'image' as const, type: s.type }))], [uploads]);
   const items = all.filter(i => belongsToMediaFolder(i, folder) && (!q || i.name.toLowerCase().includes(q.toLowerCase())));
 
   const pick = (i: Item) => { setSel(i); setAlt(i.alt || (onInsert ? alt : '')); setFileName(i.name); };
   const save = async () => {
-    if (!sel?.id) return;
+    if (!sel?.id || sel.folder !== 'uploads') return;
     setSaving(true);
     try {
       let { url, name } = sel;
@@ -104,7 +106,7 @@ export function MediaManager({ open, onClose, initialAlt = '', accept = 'image',
     } finally { setSaving(false); }
   };
   const remove = async (item: Item | null = sel) => {
-    if (!item?.id || !window.confirm(`"${item.name}" verwijderen?`)) return;
+    if (!item?.id || item.folder !== 'uploads' || !window.confirm(`"${item.name}" verwijderen?`)) return;
     const { error } = await supabase.from('media').delete().eq('id', item.id);
     if (error) { toast.error('Verwijderen mislukt (alleen beheerders)'); return; }
     if (item.storagePath) await supabase.storage.from('cms-media').remove([item.storagePath]);
@@ -150,17 +152,34 @@ export function MediaManager({ open, onClose, initialAlt = '', accept = 'image',
     if (error) { toast.error('Verwijderen mislukt (alleen beheerders)'); return; }
     setFolder('all'); void load();
   };
-  const moveTo = async (fid: string, id = sel?.id) => {
-    if (!id) return;
-    const { error } = await supabase.from('media').update({ folder_id: fid || null }).eq('id', id);
-    if (error) { toast.error('Verplaatsen mislukt'); return; }
-    toast.success('Bestand verplaatst');
-    if (sel?.id === id) setSel({ ...sel, folderId: fid || null });
-    void load();
+  const moveTo = async (fid: string, item: Item | null = sel) => {
+    if (!item || (item.folderId ?? '') === fid) return;
+    const wasSelected = sel?.key === item.key;
+    let id = item.id;
+    if (id) {
+      const { error } = await supabase.from('media').update({ folder_id: fid || null }).eq('id', id);
+      if (error) { toast.error('Verplaatsen mislukt'); return; }
+    } else {
+      // Register only the folder choice for an original site image; its file and URL stay untouched.
+      const { data: u } = await supabase.auth.getUser();
+      const { data, error } = await supabase.from('media').upsert({
+        name: item.name, path: `site:${item.url}`, url: item.url, folder: 'site', folder_id: fid || null,
+        kind: item.kind, mime: item.mime ?? null, size_bytes: item.size ?? null, created_by: u.user?.id ?? null,
+      }, { onConflict: 'url' }).select('id').single();
+      if (error) { toast.error('Verplaatsen mislukt'); return; }
+      id = data.id;
+    }
+    const rows = await load();
+    if (wasSelected) setSel(rows.find(r => r.url === item.url) ?? { ...item, id, folderId: fid || null });
+    toast.success(`Verplaatst naar ${mediaFolderName(fid || null, folders)}`);
   };
   const dropOn = (fid: string) => ({
     onDragOver: (e: DragEvent) => { if (e.dataTransfer.types.includes('text/cms-media')) e.preventDefault(); },
-    onDrop: (e: DragEvent) => { const id = e.dataTransfer.getData('text/cms-media'); if (id) { e.preventDefault(); void moveTo(fid, id); } },
+    onDrop: (e: DragEvent) => {
+      const url = e.dataTransfer.getData('text/cms-media');
+      const item = all.find(i => i.url === url);
+      if (item) { e.preventDefault(); void moveTo(fid, item); }
+    },
   });
   const insertable = (i: Item) => accept === 'any' || i.kind === 'image';
   const canInsert = !!sel && !!onInsert && insertable(sel);
@@ -193,17 +212,17 @@ export function MediaManager({ open, onClose, initialAlt = '', accept = 'image',
             </div>
             <div className="grid flex-1 auto-rows-min grid-cols-2 gap-3 overflow-auto p-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
               {items.map(i => (
-                <div key={i.key} draggable={!!i.id} onDragStart={e => { if (i.id) e.dataTransfer.setData('text/cms-media', i.id); }}
+                <div key={i.key} draggable onDragStart={e => { e.dataTransfer.setData('text/cms-media', i.url); }}
                   className={cn('overflow-hidden rounded-md border bg-background', sel?.key === i.key ? 'border-primary ring-2 ring-primary' : 'border-border hover:border-muted-foreground')}>
                   <div className="flex items-center gap-1 py-1 pl-3 pr-1">
                     <p className="min-w-0 flex-1 truncate text-xs" title={i.name}>{i.name}</p>
                     <DropdownMenu modal={false}>
                       <DropdownMenuTrigger asChild><Button size="icon" variant="ghost" className="h-7 w-7 shrink-0" aria-label={`Opties voor ${i.name}`}><MoreVertical className="h-4 w-4" /></Button></DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="dark sw-admin z-[2147483003]">
-                        <DropdownMenuItem disabled={!i.id} onSelect={() => setMoving(i)}><FolderInput className="mr-2 h-4 w-4" />Verplaatsen</DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => setMoving(i)}><FolderInput className="mr-2 h-4 w-4" />Verplaatsen</DropdownMenuItem>
                         <DropdownMenuItem onSelect={() => void download(i)}><Download className="mr-2 h-4 w-4" />Downloaden</DropdownMenuItem>
                         <DropdownMenuItem disabled={!compressible(i)} onSelect={() => void compress(i)}><Minimize2 className="mr-2 h-4 w-4" />Comprimeren</DropdownMenuItem>
-                        <DropdownMenuItem disabled={!i.id} className="text-destructive" onSelect={() => void remove(i)}><Trash2 className="mr-2 h-4 w-4" />Verwijderen</DropdownMenuItem>
+                        <DropdownMenuItem disabled={!i.id || i.folder !== 'uploads'} className="text-destructive" onSelect={() => void remove(i)}><Trash2 className="mr-2 h-4 w-4" />Verwijderen</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
@@ -224,13 +243,13 @@ export function MediaManager({ open, onClose, initialAlt = '', accept = 'image',
                 <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border border-border bg-muted/40">
                   {sel.kind === 'video' ? <video src={sel.url} controls className="max-h-full max-w-full" /> : sel.kind === 'document' ? <FileText className="h-14 w-14 text-muted-foreground" /> : <img src={sel.url} alt="" className="max-h-full max-w-full object-contain" />}
                 </div>
-                {sel.id ? (
+                {sel.id && sel.folder === 'uploads' ? (
                   <div className="space-y-1"><Label htmlFor="mm-name">Bestandsnaam</Label><Input id="mm-name" value={fileName} onChange={e => setFileName(e.target.value)} /><p className="text-xs text-muted-foreground">Wordt opgeslagen als {seoFileName(fileName, sel.name) ?? '–'}</p></div>
                 ) : <div className="space-y-1"><Label>Bestand</Label><p className="break-all text-sm text-foreground">{sel.name}</p></div>}
                 {sel.kind !== 'document' && <div className="space-y-1"><Label htmlFor="mm-alt">Omschrijving (alt-tekst)</Label><Input id="mm-alt" value={alt} onChange={e => setAlt(e.target.value)} /></div>}
-                {sel.id && <div className="flex justify-between"><Button size="sm" variant="ghost" onClick={() => void remove()}><Trash2 className="mr-1 h-4 w-4" />Verwijderen</Button><Button size="sm" variant="brand" disabled={saving} onClick={() => void save()}>{saving ? 'Bezig…' : 'Opslaan'}</Button></div>}
+                {sel.id && sel.folder === 'uploads' && <div className="flex justify-between"><Button size="sm" variant="ghost" onClick={() => void remove()}><Trash2 className="mr-1 h-4 w-4" />Verwijderen</Button><Button size="sm" variant="brand" disabled={saving} onClick={() => void save()}>{saving ? 'Bezig…' : 'Opslaan'}</Button></div>}
                 <div className="space-y-1"><Label htmlFor="mm-folder">Map</Label>
-                  <select id="mm-folder" disabled={!sel.id} className="h-10 w-full rounded-lg border border-border bg-muted text-sm" value={sel.folderId ?? ''} onChange={e => void moveTo(e.target.value)}>
+                  <select id="mm-folder" className="h-10 w-full rounded-lg border border-border bg-muted text-sm" value={sel.folderId ?? ''} onChange={e => void moveTo(e.target.value)}>
                     <option value="">{ROOT_FOLDER_NAME}</option>
                     {folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
                   </select>
@@ -255,7 +274,7 @@ export function MediaManager({ open, onClose, initialAlt = '', accept = 'image',
             <DialogHeader><DialogTitle>Verplaatsen naar map</DialogTitle></DialogHeader>
             <div className="grid gap-1">
               {[{ id: '', name: ROOT_FOLDER_NAME }, ...folders].map(f => (
-                <Button key={f.id || 'root'} variant="ghost" className={cn('justify-start', (moving?.folderId ?? '') === f.id && 'bg-accent text-primary')} onClick={() => { if (moving?.id) void moveTo(f.id, moving.id); setMoving(null); }}><Folder />{f.name}</Button>
+                <Button key={f.id || 'root'} variant="ghost" className={cn('justify-start', (moving?.folderId ?? '') === f.id && 'bg-accent text-primary')} onClick={() => { if (moving) void moveTo(f.id, moving); setMoving(null); }}><Folder />{f.name}</Button>
               ))}
             </div>
           </DialogContent>

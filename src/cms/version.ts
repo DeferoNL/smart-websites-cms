@@ -2,9 +2,13 @@
 // security: true marks a release that every client site must install promptly (daily alert from the master).
 export type ChangelogEntry = { version: string; date: string; changes: string[]; security?: boolean };
 
-export const CMS_VERSION = '3.4.0';
+export const CMS_VERSION = '3.4.1';
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.4.1', date: '2026-12-02',
+    changes: ['Bestanden toont alleen bestanden die nog niet in een andere map staan; verplaatsen naar een map haalt ze direct uit de vorige map.', 'Bestaande uploads en oorspronkelijke websitefoto\'s zijn naar elke gewenste map te verplaatsen, zonder de foto of haar gebruik op pagina\'s te wijzigen.', 'Afbeelding bewerken toont direct onder de titel de naam van de actief geselecteerde foto, ook na het kiezen van een andere foto.', 'De extra link Inlogscherm is verwijderd uit het overzicht Klantwebsites; Bewerken blijft ongewijzigd.'],
+  },
   {
     version: '3.4.0', date: '2026-12-02', security: true,
     changes: ['Bestandsbeheer: bestandsnaam (SEO-vriendelijk) en alt-tekst wijzigen met een blauwe Opslaan-knop; pagina\'s die het bestand gebruiken worden automatisch bijgewerkt.', 'Menu met drie puntjes per bestand: Verplaatsen, Downloaden, Comprimeren en Verwijderen.', 'Vaste hoofdmappen Huisstijl, Producten, Documenten en Video\'s met automatische indeling; de hoofdmap heet nu Bestanden en de iconenbibliotheek is uit Bestandsbeheer verwijderd.', 'Uploads alleen nog van veilige bestandstypen (foto\'s, video\'s, PDF en Office-documenten, TXT/CSV), gecontroleerd op werkelijke inhoud; SVG\'s worden automatisch opgeschoond.'],

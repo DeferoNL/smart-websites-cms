@@ -1,5 +1,5 @@
 {
-  "version": "3.3.3",
+  "version": "3.4.0",
   "execution": "manual-reviewed-only",
   "migrations": [
     {
@@ -105,6 +105,10 @@
     {
       "file": "migrations/0025_activity_default_off_overridable.sql",
       "sha256": "59cd85a5f8127caa0a1392611035938572d998c515dee02e4a607d1c3277fa70"
+    },
+    {
+      "file": "migrations/0026_media_categories_and_rename.sql",
+      "sha256": "7dae5be640ef5bfa1ceffc293a71a1a7bbd2cc7360c6fc4c2b344810f940af7a"
     }
   ]
 }

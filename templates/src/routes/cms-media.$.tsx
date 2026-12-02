@@ -32,11 +32,20 @@ export const Route = createFileRoute('/cms-media/$')({
           if (!published) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
         }
         const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-        const { data, error } = await supabaseAdmin.storage.from('cms-media').download(path);
+        // SEO names (n/...) map to the original private storage object.
+        let objectPath = path;
+        if (path.startsWith('n/')) {
+          const { data: row } = await supabaseAdmin.from('media').select('storage_path').eq('url', '/cms-media/' + path).maybeSingle();
+          if (!row?.storage_path) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+          objectPath = row.storage_path;
+        }
+        const { data, error } = await supabaseAdmin.storage.from('cms-media').download(objectPath);
         if (error || !data) return new Response('Not found', { status: 404 });
-        return new Response(data, {
-          headers: { 'content-type': data.type || 'application/octet-stream', 'cache-control': 'private, no-store', 'X-Robots-Tag': 'noindex' },
-        });
+        const type = data.type || 'application/octet-stream';
+        const headers: Record<string, string> = { 'content-type': type, 'cache-control': 'private, no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' };
+        // SVG and text files never run code, even when opened directly.
+        if (/svg|text\//.test(type)) headers['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+        return new Response(data, { headers });
       },
     },
   },

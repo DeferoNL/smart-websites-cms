@@ -2,9 +2,13 @@
 // security: true marks a release that every client site must install promptly (daily alert from the master).
 export type ChangelogEntry = { version: string; date: string; changes: string[]; security?: boolean };
 
-export const CMS_VERSION = '3.3.3';
+export const CMS_VERSION = '3.4.0';
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.4.0', date: '2026-12-02', security: true,
+    changes: ['Bestandsbeheer: bestandsnaam (SEO-vriendelijk) en alt-tekst wijzigen met een blauwe Opslaan-knop; pagina\'s die het bestand gebruiken worden automatisch bijgewerkt.', 'Menu met drie puntjes per bestand: Verplaatsen, Downloaden, Comprimeren en Verwijderen.', 'Vaste hoofdmappen Huisstijl, Producten, Documenten en Video\'s met automatische indeling; de hoofdmap heet nu Bestanden en de iconenbibliotheek is uit Bestandsbeheer verwijderd.', 'Uploads alleen nog van veilige bestandstypen (foto\'s, video\'s, PDF en Office-documenten, TXT/CSV), gecontroleerd op werkelijke inhoud; SVG\'s worden automatisch opgeschoond.'],
+  },
   {
     version: '3.3.3', date: '2026-12-02', security: true,
     changes: ['Het conceptvoorbeeld is alleen nog om te bekijken op desktop, tablet en telefoon; bewerken, publiceren en geschiedenis staan daar niet meer.', 'Activiteit staat standaard alleen aan voor de Administrator; per rol bewust aan te zetten.', 'Controle: openbare registratie moet uitstaan; nieuwe gebruikers alleen via uitnodiging.'],

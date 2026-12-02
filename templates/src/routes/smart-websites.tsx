@@ -3,8 +3,9 @@ import { useServerFn } from '@tanstack/react-start';
 import { Fragment, useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import type { Session } from '@supabase/supabase-js';
-import { Eye, Pencil, Settings, Search, LogOut, Check, GripVertical, DatabaseBackup, Upload, Info, Copy, FolderOpen, MoreVertical, Trash2, AlertTriangle, Plus, ShieldCheck, ExternalLink, LifeBuoy } from 'lucide-react';
+import { Eye, Pencil, Settings, Search, LogOut, Check, GripVertical, DatabaseBackup, Upload, Info, Copy, FolderOpen, MoreVertical, Trash2, AlertTriangle, Plus, ShieldCheck, ExternalLink } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { HelpdeskButton } from '@defero/smart-websites-cms/src/cms/HelpdeskButton.tsx';
 import { pageList, menuName, isOriginalPage } from '@/site/website';
 import { redirectMap } from '@defero/smart-websites-cms/src/lib/seo.functions.ts';
 import { counterpart } from '@defero/smart-websites-cms/src/cms/translate-map.ts';
@@ -169,7 +170,7 @@ function Dashboard() {
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               {role && role !== 'none' && <>
                 <Button size="sm" variant="brand" disabled={publishing} onClick={() => void publishAll()}><Upload className="mr-1 h-4 w-4" />{t('Publiceren', 'Publish')}</Button>
-                <Button size="icon" variant="outline" asChild title="Helpdesk"><a href="https://helpdesk.smart-websites.nl" target="_blank" rel="noopener noreferrer" aria-label="Helpdesk"><LifeBuoy className="h-4 w-4" /></a></Button>
+                <HelpdeskButton />
                 <Button size="icon" variant="outline" asChild title="Voorbeeld bekijken"><a href="/?cms=preview" target="_blank" rel="noopener" aria-label="Voorbeeld bekijken"><Eye className="h-4 w-4" /></a></Button>
               </>}
               <UserMenu session={session} role={role} profileName={profileName} can={can} t={t} onAccount={() => setAccountOpen(true)} onBackup={() => setBackupOpen(true)} onStats={() => setStatsOpen(true)} onDns={() => setDnsOpen(true)} onUpdates={() => setUpdatesOpen(true)} />

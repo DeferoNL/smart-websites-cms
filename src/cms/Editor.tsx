@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useRouterState } from '@tanstack/react-router';
 import DOMPurify from 'dompurify';
 import { toast } from 'sonner';
-import { Eye, ImageIcon, Monitor, Tablet, Smartphone, X, Plus, ArrowUp, ArrowDown, Trash2, LifeBuoy } from 'lucide-react';
+import { Eye, ImageIcon, Monitor, Tablet, Smartphone, X, Plus, ArrowUp, ArrowDown, Trash2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { HelpdeskButton } from './HelpdeskButton.tsx';
 import { Button } from '../components/ui/button.tsx';
 import { Input } from '../components/ui/input.tsx';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog.tsx';
@@ -241,7 +242,7 @@ export function CmsEditor() {
           <>
             <span className="px-2 text-sm text-muted-foreground">{status}</span>
             <Button size="sm" disabled={busy} className="bg-success text-success-foreground hover:bg-success/90" onClick={() => void save(true)}>Publiceren</Button>
-            <Button size="icon" variant="outline" asChild title="Helpdesk"><a href="https://helpdesk.smart-websites.nl" target="_blank" rel="noopener noreferrer" aria-label="Helpdesk"><LifeBuoy className="h-4 w-4" /></a></Button>
+            <HelpdeskButton />
             <Button size="icon" variant="outline" title="Voorbeeld bekijken" aria-label="Voorbeeld bekijken" disabled={busy} onClick={() => void showPreview()}><Eye className="h-4 w-4" /></Button>
           </>
         )}

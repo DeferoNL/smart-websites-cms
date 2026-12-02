@@ -1,5 +1,5 @@
 {
-  "version": "3.4.1",
+  "version": "3.4.2",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -57,6 +57,10 @@
     {
       "file": "checks/src/cms/gallery.test.ts",
       "sha256": "a16985241d80fdd847fd6f46a4d0c99b59a28a1a6295fe259c23393a40f5600b"
+    },
+    {
+      "file": "checks/src/cms/helpdesk-link.test.ts",
+      "sha256": "16b64233c6b29aefab97ed282acd21c2d1b6d5a96465212735bf08016763ce6d"
     },
     {
       "file": "checks/src/cms/icon-colors.test.ts",
@@ -256,11 +260,11 @@
     },
     {
       "file": "migrations/catalog.json",
-      "sha256": "585ff27948de7445ab5ed8809324afa18706d493a49c05088454500546960ee9"
+      "sha256": "10538a86a1fce395705a86107f68ba868d2d2a2fa23b19f746e6a3740642ae90"
     },
     {
       "file": "package.json",
-      "sha256": "3f60c717ae5f12f49a304b1c857bc452c155d6b0e4cc9e890b6e21017b3ab31b"
+      "sha256": "208fc9712b35b7a31f4bb2b0817363fa95542443d8caf5cdc2a5da8587818ac6"
     },
     {
       "file": "README.md",
@@ -324,7 +328,7 @@
     },
     {
       "file": "src/cms/Editor.tsx",
-      "sha256": "5713a00e1f0a8049378071abc5a0c59e1c5b8bfdb0f14872b360d947f6f4ceff"
+      "sha256": "330864e6123252383aebf6ebd9cf803be9a57e415dcc7717e8ec56ee5ad9b497"
     },
     {
       "file": "src/cms/FormatBar.tsx",
@@ -337,6 +341,14 @@
     {
       "file": "src/cms/GallerySlider.tsx",
       "sha256": "3b901d2019ad1e25bba16d221e9de203b75c5dcd0cb72fb248546a45c88fd33e"
+    },
+    {
+      "file": "src/cms/helpdesk-link.ts",
+      "sha256": "114acff5a84fda687bfe7a2349d2649fd5ce7c4fdbc6b5f37e46b4d5cc337b27"
+    },
+    {
+      "file": "src/cms/HelpdeskButton.tsx",
+      "sha256": "6f520bc287d17f7604f4c519d11b933bd842ae31b6639e2404b2dde0925551e6"
     },
     {
       "file": "src/cms/icon-colors.ts",
@@ -484,7 +496,7 @@
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "ff1ebb3ffce47bd00a7ab1a18ad75bb2210a03a22b80b59f57d5a82ec2fc9282"
+      "sha256": "5b7d047963c30c2d1be05012b3901d6a71362454709debf1ed815239d1ca227d"
     },
     {
       "file": "src/components/ui/button.tsx",
@@ -628,7 +640,7 @@
     },
     {
       "file": "templates/src/routes/smart-websites.tsx",
-      "sha256": "375775c6b8969deb458d4a675d63eaab6795c266415728ca1a83d41c7d009951"
+      "sha256": "f1aa9b039a11e88942fe25128bbdc19a1e899bed7e4d7d697a4f1de1b615961a"
     }
   ]
 }

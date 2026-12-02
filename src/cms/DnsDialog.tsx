@@ -1,3 +1,4 @@
+import { authSettingsStatus } from './auth-settings-status.ts';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { CheckCircle2, XCircle, Copy, Info, Loader2 } from 'lucide-react';
@@ -22,17 +23,19 @@ type Sys = { admins: number; bucket: boolean; tables_without_rls: string[]; site
 function SystemCheck() {
   const [s, setS] = useState<Sys | null>(null);
   const [signup, setSignup] = useState<boolean | null>(null);
+  const [emailLogin, setEmailLogin] = useState<boolean | null>(null);
   useEffect(() => {
     void supabase.rpc('system_check').then(({ data }) => setS(data as unknown as Sys));
     // Public signup must be off: GoTrue settings report disable_signup.
     void fetch(`${import.meta.env['VITE_SUPABASE_URL']}/auth/v1/settings`, { headers: { apikey: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] } })
-      .then(r => r.json()).then((j: { disable_signup?: boolean }) => setSignup(!!j.disable_signup)).catch(() => setSignup(null));
+      .then(r => r.json()).then((j: unknown) => { const st = authSettingsStatus(j); setSignup(st.signupDisabled); setEmailLogin(st.emailLogin); }).catch(() => { setSignup(null); setEmailLogin(null); });
   }, []);
   if (!s) return <Loader2 className="h-5 w-5 animate-spin" />;
   const items: [string, boolean, string][] = [
     ['Websitedomein ingevuld', !!s.site_domain, 'Vul het domein in onder Instellingen.'],
     ['Beheerder aanwezig', s.admins > 0, 'Nodig een beheerder uit.'],
     ['Opslag voor bestanden (privé)', s.bucket, 'De opslagmap voor bestanden ontbreekt of is openbaar.'],
+    ['Inloggen met e-mail en wachtwoord aan', emailLogin === true, 'Wachtwoord vergeten en inloggen met wachtwoord werken niet. Vraag in dit project: Zet inloggen met e-mail en wachtwoord aan.'],
     ['Zelf registreren uitgeschakeld', signup === true, 'Zet registratie uit in de inloginstellingen.'],
     ['Beveiligingsregels op alle tabellen', s.tables_without_rls.length === 0, `Zonder regels: ${s.tables_without_rls.join(', ')}`],
   ];

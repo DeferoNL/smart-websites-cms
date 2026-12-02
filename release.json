@@ -1,5 +1,5 @@
 {
-  "version": "3.4.3",
+  "version": "3.4.4",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -21,6 +21,10 @@
     {
       "file": "checks/src/cms/auth-email.test.ts",
       "sha256": "2c77ec402ecaa72e41d0be0808efd595ef09ef49542fe012a601a1e140c215d7"
+    },
+    {
+      "file": "checks/src/cms/auth-settings-status.test.ts",
+      "sha256": "4c3298255c6968ee3d6571d4d61056aca66b51c54121ad0855bf6a1d4e0e14b0"
     },
     {
       "file": "checks/src/cms/block-auto-index.test.ts",
@@ -260,11 +264,11 @@
     },
     {
       "file": "migrations/catalog.json",
-      "sha256": "45ad0a417453acabe143ba12714078778d45bd52f86fce88b8f8c338f015ce9b"
+      "sha256": "15989c64b4edac2fa50bee87a84a6c87447873d05a93ae59678db26d6e459a70"
     },
     {
       "file": "package.json",
-      "sha256": "bacbd828c51408d521c1a13d1b746c19e5d00c5f2254a2c0e4e1c13f8e48cd99"
+      "sha256": "ef8234873536da97a08d419e640e94708b88865ffae32a50802cf9f07b5bbf2c"
     },
     {
       "file": "README.md",
@@ -273,6 +277,10 @@
     {
       "file": "src/cms/AccountMenu.tsx",
       "sha256": "25d1a832fef04a158ef756b43074c902b0795ed5913d363c4452d630caba046d"
+    },
+    {
+      "file": "src/cms/auth-settings-status.ts",
+      "sha256": "fb0af06b55306d5d1d148be1ce599b2bb6bd938e591b318ee240f27ca60db80d"
     },
     {
       "file": "src/cms/block-auto-index.ts",
@@ -324,7 +332,7 @@
     },
     {
       "file": "src/cms/DnsDialog.tsx",
-      "sha256": "79d98930762c91fef6d99264257c9a94ab16988f5186146c2fc54f52070042b3"
+      "sha256": "24e302e87d3fb5fd037f2d89bbdf0256292413b10cae52309e3b4b61d3cb4284"
     },
     {
       "file": "src/cms/Editor.tsx",
@@ -484,7 +492,7 @@
     },
     {
       "file": "src/cms/update-prompt.ts",
-      "sha256": "c0eb8508a536603c357268e76a28104939dae68077a015fa8391416dc238a3b6"
+      "sha256": "414245053ced38e6e810a2e744beaf0fe75cad03d8986e71bf8fb903b4e3d154"
     },
     {
       "file": "src/cms/update-status.ts",
@@ -496,7 +504,7 @@
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "813515ad626d620124b1e77c6ce4f90eb77b01f2170cae8885695bc4c0eafba9"
+      "sha256": "6676166b4bbedd48d2eaf00a690382d0f73565ee3cce1bb968c59997bd7f70c2"
     },
     {
       "file": "src/components/ui/button.tsx",

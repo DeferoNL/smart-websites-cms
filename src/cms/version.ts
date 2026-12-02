@@ -2,9 +2,13 @@
 // security: true marks a release that every client site must install promptly (daily alert from the master).
 export type ChangelogEntry = { version: string; date: string; changes: string[]; security?: boolean };
 
-export const CMS_VERSION = '3.4.3';
+export const CMS_VERSION = '3.4.4';
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.4.4', date: '2026-12-02',
+    changes: ['Domein & beveiliging waarschuwt als inloggen met e-mail en wachtwoord uit staat (dan werkt Wachtwoord vergeten niet).', 'Installatie- en update-instructie zetten inloggen met e-mail en wachtwoord aan en testen Wachtwoord vergeten.'],
+  },
   {
     version: '3.4.3', date: '2026-12-02',
     changes: ['Wachtwoord vergeten toont nu een duidelijke melding als de e-mail niet verstuurd kon worden (bijv. te veel aanvragen).'],

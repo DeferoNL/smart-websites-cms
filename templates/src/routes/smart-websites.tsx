@@ -309,7 +309,11 @@ function Login() {
       if (error) toast.error('Inloggen mislukt. Controleer je e-mail en wachtwoord.');
     } else {
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
-      if (error) console.warn('reset failed'); toast.success('Als dit adres bekend is, ontvang je een e-mail met een link.');
+      if (error) {
+        console.warn('reset failed', error.status, error.message);
+        if (error.status === 429) toast.error('Er zijn te veel e-mails aangevraagd. Wacht een uur en probeer het opnieuw.');
+        else toast.error('De e-mail kon niet worden verstuurd. Probeer het later opnieuw of neem contact op met Defero.');
+      } else toast.success('Als dit adres bekend is, ontvang je een e-mail met een link.');
     }
     setBusy(false);
   };

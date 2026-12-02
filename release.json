@@ -1,5 +1,5 @@
 {
-  "version": "3.4.2",
+  "version": "3.4.3",
   "format": "smart-websites-source-v1",
   "files": [
     {
@@ -260,11 +260,11 @@
     },
     {
       "file": "migrations/catalog.json",
-      "sha256": "10538a86a1fce395705a86107f68ba868d2d2a2fa23b19f746e6a3740642ae90"
+      "sha256": "45ad0a417453acabe143ba12714078778d45bd52f86fce88b8f8c338f015ce9b"
     },
     {
       "file": "package.json",
-      "sha256": "208fc9712b35b7a31f4bb2b0817363fa95542443d8caf5cdc2a5da8587818ac6"
+      "sha256": "bacbd828c51408d521c1a13d1b746c19e5d00c5f2254a2c0e4e1c13f8e48cd99"
     },
     {
       "file": "README.md",
@@ -496,7 +496,7 @@
     },
     {
       "file": "src/cms/version.ts",
-      "sha256": "5b7d047963c30c2d1be05012b3901d6a71362454709debf1ed815239d1ca227d"
+      "sha256": "813515ad626d620124b1e77c6ce4f90eb77b01f2170cae8885695bc4c0eafba9"
     },
     {
       "file": "src/components/ui/button.tsx",
@@ -640,7 +640,7 @@
     },
     {
       "file": "templates/src/routes/smart-websites.tsx",
-      "sha256": "f1aa9b039a11e88942fe25128bbdc19a1e899bed7e4d7d697a4f1de1b615961a"
+      "sha256": "7979d5e744c18d1e1ddbb2b0f268e81edf0bf8599318f9d947779590425e9614"
     }
   ]
 }
